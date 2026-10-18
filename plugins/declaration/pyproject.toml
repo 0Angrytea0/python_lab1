@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "school-lab-declaration"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["school-lab-core==1.0.0"]
+
+[project.entry-points."school_lab.analyzers"]
+declaration = "school_declaration.plugin:DeclarationAnalyzer"
+
+[tool.setuptools.packages.find]
+where = ["src"]

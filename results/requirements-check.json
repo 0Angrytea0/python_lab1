@@ -1,0 +1,119 @@
+{
+  "trajectory": "Python Core",
+  "stages": [
+    "A",
+    "B"
+  ],
+  "package_src_layout": [
+    "pyproject.toml",
+    "src/school_lab"
+  ],
+  "submission_validation": [
+    "tests/test_stage_a.py::ParsingTests",
+    "results/defense-demo.json::validation"
+  ],
+  "duplicate_conflict_and_immutability": [
+    "tests/test_stage_a.py::AcceptanceTests",
+    "results/defense-demo.json::acceptance"
+  ],
+  "partial_import_and_line_numbers": [
+    "results/mixed-import.json"
+  ],
+  "public_annotations": true,
+  "domain_without_stdin_http": "src/school_lab/parsing.py, services.py, models.py",
+  "two_sources_and_contract_tests": [
+    "tests/test_stage_a.py::SourceContractTests",
+    "results/defense-demo.json::sources"
+  ],
+  "protocol_composition_registry": [
+    "src/school_lab/contracts.py",
+    "application.py",
+    "registry.py",
+    "services.py"
+  ],
+  "two_analyzers_and_report_metadata": [
+    "results/analysis.json",
+    "tests/test_stage_b.py::AnalyzerContractTests"
+  ],
+  "original_evidence_ranges": [
+    "tests/test_stage_b.py::ReportBoundaryTests",
+    "results/defense-demo.json::invalid_evidence"
+  ],
+  "file_closed_on_early_exit_and_error": [
+    "results/defense-demo.json::resources"
+  ],
+  "analyzer_error": [
+    "results/defense-demo.json::analyzer_failure"
+  ],
+  "entry_points_installed_plugin": [
+    "results/defense-demo.json::extension",
+    "tests/test_stage_b.py::RegistryAndServiceTests"
+  ],
+  "typed_timing_and_effect": [
+    "src/school_lab/timing.py",
+    "results/verification.json::measurements",
+    "results/defense-demo.json::timing_contract"
+  ],
+  "third_analyzer_without_service_change": [
+    "results/defense-demo.json::extension"
+  ],
+  "successful_and_conflict_import_in_report": true,
+  "defense_explanations_in_report": true,
+  "clean_install": [
+    "results/clean-install.json",
+    "results/clean-tests.txt"
+  ],
+  "submission_files": [
+    "README.md",
+    "AI_USAGE.md",
+    "REPORT.md",
+    "tests",
+    "src"
+  ],
+  "source_data_preserved": true,
+  "no_authored_code_comments": {
+    "python_files": 26,
+    "comment_tokens": [],
+    "docstrings": [],
+    "unannotated_public_functions": [],
+    "powershell_comment_tokens": 0
+  },
+  "required_user_input": [],
+  "ai_declaration_documentation": {
+    "file": "AI_USAGE.md",
+    "subject": "Submission.ai_declaration",
+    "documented_fields": [
+      "used",
+      "tool",
+      "purpose",
+      "verified_by_student"
+    ],
+    "examples_checked_against_parser": true
+  },
+  "report_narrative": {
+    "voice": "impersonal",
+    "trajectory_ease_rationale": false,
+    "evidence": "results/report-edit-check.json"
+  },
+  "project_documentation_style": {
+    "voice": "impersonal",
+    "files": [
+      "REPORT.md",
+      "README.md",
+      "AI_USAGE.md",
+      "DEFENSE.md",
+      "DATA_SOURCES.md"
+    ],
+    "first_person_forms_found": []
+  },
+  "additional_source": "StringIOSource; stream remains owned by caller; initial position restored",
+  "lecture_exercises": {
+    "1": "ParsingTests.test_missing_nested_unknown_and_types",
+    "2": "AcceptanceTests.test_new_code_version_preserves_both_submissions",
+    "3": "AnalyzerContractTests.test_missing_explanation_reports_only_code_without_text",
+    "4": "AnalyzerContractTests.test_exact_multiline_template_cases",
+    "5": "SourceContractTests.test_stringio_owner_and_position_after_completion_break_and_error",
+    "6": "ReportBoundaryTests.test_invalid_scores, test_invalid_evidence",
+    "7": "ReportBoundaryTests.test_config_changes_invalidate_previous_report"
+  }
+}

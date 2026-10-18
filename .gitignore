@@ -1,0 +1,9 @@
+.venv/
+.venv-check/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+repository.bundle
+.venv-final-check/

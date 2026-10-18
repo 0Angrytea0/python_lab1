@@ -1,0 +1,239 @@
+{
+  "import": {
+    "accepted": [
+      "sub-001",
+      "sub-002",
+      "sub-003",
+      "sub-004",
+      "sub-005",
+      "sub-006",
+      "sub-007",
+      "sub-008",
+      "sub-009",
+      "sub-010",
+      "sub-011",
+      "sub-012"
+    ],
+    "duplicate": [],
+    "errors": []
+  },
+  "reports": [
+    {
+      "report_id": "66a3224d-a122-4e08-ae5a-be3addbf458d",
+      "submission_id": "sub-001",
+      "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.476776+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "9b775a7f-74eb-4edc-9a58-b5478fc3bd89",
+      "submission_id": "sub-002",
+      "submission_hash": "35aebdfb3c80e3d6d3e6cd3d92cf35dbe728a27278a24a637ebdb598c402928d",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.476776+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "92d6da82-f86b-4d0c-83e0-ffd002276561",
+      "submission_id": "sub-003",
+      "submission_hash": "ec9f909a199691e2d2ac5d10600cfcbf04474c2393e959103a9902ca6a7659da",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.476776+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "9d866c40-0e48-43eb-973f-8f60d11c80fb",
+      "submission_id": "sub-004",
+      "submission_hash": "6272ba33fd89f2bd44982089e0ac6e4662ca8bf067bd8e285da178c91fbadc39",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.477366+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "718ad617-92e9-4403-96df-effe37a40e86",
+      "submission_id": "sub-005",
+      "submission_hash": "d10948d01bd1ec226c454ac16176751cba5d2c4c77a79390f28fb44eda7b9843",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.477366+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "102c2e43-6332-4e99-bd6b-7f6c2a195b9c",
+      "submission_id": "sub-006",
+      "submission_hash": "9ce8b5f9178fef0f40c4e3bbe2fe9ee3153a7dd866754723a2e20cadbe40dfb9",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.477366+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "d358606e-6b1d-4a4e-bef2-daa2f7406ef7",
+      "submission_id": "sub-007",
+      "submission_hash": "19f270d5603e8df1e07d0e8edb704679db241c35f085806efc4663da6c688b08",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.477889+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "5f8babe9-b3c4-4e0e-8ea1-bf12656ae7ee",
+      "submission_id": "sub-008",
+      "submission_hash": "8f1694107ebec3de5b1994ddc59aa178228f29854b7ad6d7978de16bc0e213db",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.477889+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "7a8c3e66-b881-4f37-b729-1e4a0147ec55",
+      "submission_id": "sub-009",
+      "submission_hash": "2fd18d05e43b05a20fef76d43a66907f2a5d5308aee86edb141da66304cb5b65",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.477889+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "af2b0559-29e1-413d-b762-511d6ca97cc6",
+      "submission_id": "sub-010",
+      "submission_hash": "5cff593508ac95d7e84af358d2972a23643af4d40cb0a5cc5553cef189774a92",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.477889+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "95ea83b1-19ba-4f86-b47b-9da1621f0476",
+      "submission_id": "sub-011",
+      "submission_hash": "4595bf408e39b88b69d867f4a9dee26df664588b50b142e96c4906515b1deb3f",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.478482+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "c46a7889-06a5-4243-ae18-ceb76e7eb3b5",
+      "submission_id": "sub-012",
+      "submission_hash": "ed1c7901b3fe14381e6c77cd303f0b004199f96e52f87f84731f6b40be658a09",
+      "analyzer_id": "missing-explanation",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Пояснение к коду заполнено. Корректность пояснения не оценивалась."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.478482+00:00",
+      "review_required": false
+    }
+  ],
+  "analysis_errors": []
+}

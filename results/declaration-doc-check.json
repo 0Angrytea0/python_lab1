@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "submission_id": "sub-001",
+      "valid": true,
+      "input_unchanged": true
+    },
+    {
+      "submission_id": "sub-003",
+      "valid": true,
+      "input_unchanged": true
+    },
+    {
+      "invalid_lecture_case": 8,
+      "error": {
+        "code": "schema_error",
+        "field": "ai_declaration",
+        "message": "При used=true нужны tool и purpose"
+      },
+      "input_unchanged": true
+    }
+  ],
+  "documented_subject": "Submission.ai_declaration"
+}

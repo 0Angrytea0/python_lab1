@@ -1,0 +1,19 @@
+test_duplicate_returns_original_and_conflict_does_not_overwrite (test_stage_a.AcceptanceTests.test_duplicate_returns_original_and_conflict_does_not_overwrite) ... ok
+test_invalid_never_saved (test_stage_a.AcceptanceTests.test_invalid_never_saved) ... ok
+test_mixed_jsonl_continues (test_stage_a.AcceptanceTests.test_mixed_jsonl_continues) ... ok
+test_hash_policy (test_stage_a.ParsingTests.test_hash_policy) ... ok
+test_lecture_invalid_cases (test_stage_a.ParsingTests.test_lecture_invalid_cases) ... ok
+test_missing_nested_unknown_and_types (test_stage_a.ParsingTests.test_missing_nested_unknown_and_types) ... ok
+test_strict_json (test_stage_a.ParsingTests.test_strict_json) ... ok
+test_time_and_original_lines (test_stage_a.ParsingTests.test_time_and_original_lines) ... ok
+test_valid_and_unchanged (test_stage_a.ParsingTests.test_valid_and_unchanged) ... ok
+test_blank_line_and_null_are_reported (test_stage_a.SourceContractTests.test_blank_line_and_null_are_reported) ... ok
+test_common_contract_for_both_sources (test_stage_a.SourceContractTests.test_common_contract_for_both_sources) ... ok
+test_file_closed_after_break_and_exception (test_stage_a.SourceContractTests.test_file_closed_after_break_and_exception) ... ok
+test_memory_source_isolation (test_stage_a.SourceContractTests.test_memory_source_isolation) ... ok
+test_oversized_line_skipped_without_losing_next (test_stage_a.SourceContractTests.test_oversized_line_skipped_without_losing_next) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.032s
+
+OK

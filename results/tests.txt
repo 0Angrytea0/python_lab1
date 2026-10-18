@@ -1,0 +1,50 @@
+test_duplicate_returns_original_and_conflict_does_not_overwrite (test_stage_a.AcceptanceTests.test_duplicate_returns_original_and_conflict_does_not_overwrite) ... ok
+test_invalid_never_saved (test_stage_a.AcceptanceTests.test_invalid_never_saved) ... ok
+test_mixed_jsonl_continues (test_stage_a.AcceptanceTests.test_mixed_jsonl_continues) ... ok
+test_new_code_version_preserves_both_submissions (test_stage_a.AcceptanceTests.test_new_code_version_preserves_both_submissions) ... ok
+test_hash_policy (test_stage_a.ParsingTests.test_hash_policy) ... ok
+test_invalid_unicode_is_rejected_before_hashing (test_stage_a.ParsingTests.test_invalid_unicode_is_rejected_before_hashing) ... ok
+test_lecture_invalid_cases (test_stage_a.ParsingTests.test_lecture_invalid_cases) ... ok
+test_missing_nested_unknown_and_types (test_stage_a.ParsingTests.test_missing_nested_unknown_and_types) ... ok
+test_strict_json (test_stage_a.ParsingTests.test_strict_json) ... ok
+test_time_and_original_lines (test_stage_a.ParsingTests.test_time_and_original_lines) ... ok
+test_unicode_scalar_values_are_preserved (test_stage_a.ParsingTests.test_unicode_scalar_values_are_preserved) ... ok
+test_valid_and_unchanged (test_stage_a.ParsingTests.test_valid_and_unchanged) ... ok
+test_bad_numeric_and_unicode_records_do_not_stop_sources (test_stage_a.SourceContractTests.test_bad_numeric_and_unicode_records_do_not_stop_sources) ... ok
+test_blank_line_and_null_are_reported (test_stage_a.SourceContractTests.test_blank_line_and_null_are_reported) ... ok
+test_common_contract_for_both_sources (test_stage_a.SourceContractTests.test_common_contract_for_both_sources) ... ok
+test_file_closed_after_break_and_exception (test_stage_a.SourceContractTests.test_file_closed_after_break_and_exception) ... ok
+test_memory_source_isolation (test_stage_a.SourceContractTests.test_memory_source_isolation) ... ok
+test_oversized_line_skipped_without_losing_next (test_stage_a.SourceContractTests.test_oversized_line_skipped_without_losing_next) ... ok
+test_stringio_line_limit_keeps_physical_numbers (test_stage_a.SourceContractTests.test_stringio_line_limit_keeps_physical_numbers) ... ok
+test_stringio_owner_and_position_after_completion_break_and_error (test_stage_a.SourceContractTests.test_stringio_owner_and_position_after_completion_break_and_error) ... ok
+test_all_direct_analyzers_reject_wrong_context (test_stage_b.AnalyzerContractTests.test_all_direct_analyzers_reject_wrong_context) ... ok
+test_declaration_missing_rejected_at_input (test_stage_b.AnalyzerContractTests.test_declaration_missing_rejected_at_input) ... ok
+test_exact_multiline_template_cases (test_stage_b.AnalyzerContractTests.test_exact_multiline_template_cases) ... ok
+test_length_evidence_uses_original_lines (test_stage_b.AnalyzerContractTests.test_length_evidence_uses_original_lines) ... ok
+test_missing_explanation_reports_only_code_without_text (test_stage_b.AnalyzerContractTests.test_missing_explanation_reports_only_code_without_text) ... ok
+test_sources_and_analyzers_share_contract (test_stage_b.AnalyzerContractTests.test_sources_and_analyzers_share_contract) ... ok
+test_third_analyzer_without_service_changes (test_stage_b.AnalyzerContractTests.test_third_analyzer_without_service_changes) ... ok
+test_invalid_assignments (test_stage_b.AssignmentTests.test_invalid_assignments) ... ok
+test_valid_assignment_from_lecture (test_stage_b.AssignmentTests.test_valid_assignment_from_lecture) ... ok
+test_analysis_with_external_third_analyzer (test_stage_b.CLITests.test_analysis_with_external_third_analyzer) ... ok
+test_bad_numeric_and_unicode_records_return_json_and_continue (test_stage_b.CLITests.test_bad_numeric_and_unicode_records_return_json_and_continue) ... ok
+test_missing_explanation_can_be_selected_in_cli (test_stage_b.CLITests.test_missing_explanation_can_be_selected_in_cli) ... ok
+test_missing_file_and_invalid_assignment_file (test_stage_b.CLITests.test_missing_file_and_invalid_assignment_file) ... ok
+test_success_duplicate_conflict_and_invalid (test_stage_b.CLITests.test_success_duplicate_conflict_and_invalid) ... ok
+test_unknown_analyzer_returns_user_error (test_stage_b.CLITests.test_unknown_analyzer_returns_user_error) ... ok
+test_entry_point_import_error (test_stage_b.RegistryAndServiceTests.test_entry_point_import_error) ... ok
+test_error_and_bad_report_do_not_change_submission (test_stage_b.RegistryAndServiceTests.test_error_and_bad_report_do_not_change_submission) ... ok
+test_installed_entry_point_and_duplicate (test_stage_b.RegistryAndServiceTests.test_installed_entry_point_and_duplicate) ... ok
+test_missing_submission_and_wrong_assignment (test_stage_b.RegistryAndServiceTests.test_missing_submission_and_wrong_assignment) ... ok
+test_unknown_duplicate_and_invalid_factories (test_stage_b.RegistryAndServiceTests.test_unknown_duplicate_and_invalid_factories) ... ok
+test_config_changes_invalidate_previous_report (test_stage_b.ReportBoundaryTests.test_config_changes_invalidate_previous_report) ... ok
+test_invalid_evidence (test_stage_b.ReportBoundaryTests.test_invalid_evidence) ... ok
+test_invalid_scores (test_stage_b.ReportBoundaryTests.test_invalid_scores) ... ok
+test_metadata_and_structure (test_stage_b.ReportBoundaryTests.test_metadata_and_structure) ... ok
+test_signature_metadata_return_and_exception (test_stage_b.TimingTests.test_signature_metadata_return_and_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 4.257s
+
+OK

@@ -1,0 +1,32 @@
+{
+  "accepted": [
+    "sub-001",
+    "sub-002"
+  ],
+  "duplicate": [
+    "sub-001"
+  ],
+  "errors": [
+    {
+      "source": "data\\mixed.jsonl",
+      "line_no": 2,
+      "code": "invalid_json",
+      "field": "json",
+      "message": "Повреждённый JSON или слишком большая вложенность"
+    },
+    {
+      "source": "data\\mixed.jsonl",
+      "line_no": 4,
+      "code": "conflict",
+      "field": "submission_id",
+      "message": "Для новой версии нужен новый submission_id"
+    },
+    {
+      "source": "data\\mixed.jsonl",
+      "line_no": 5,
+      "code": "schema_error",
+      "field": "student_id",
+      "message": "Строка должна быть непустой"
+    }
+  ]
+}

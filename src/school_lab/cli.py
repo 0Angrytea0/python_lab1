@@ -1,0 +1,74 @@
+import argparse
+import json
+from dataclasses import asdict
+from pathlib import Path
+from school_lab.application import build_application
+from school_lab.assignments import load_assignments
+from school_lab.plugins import load_plugins
+from school_lab.errors import AnalysisFailure, SubmissionError
+from school_lab.importing import ImportSummary, import_source
+from school_lab.models import AnalysisContext
+from school_lab.sources import JSONLSource
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="ЛР 1: приём и анализ сдач")
+    commands = parser.add_subparsers(dest="command", required=True)
+    importer = commands.add_parser("import", help="Импортировать файлы в один in-memory репозиторий")
+    importer.add_argument("files", type=Path, nargs="+")
+    analyzer = commands.add_parser("analyze", help="Принять файл и запустить анализаторы")
+    analyzer.add_argument("file", type=Path)
+    analyzer.add_argument("--assignments", type=Path, required=True)
+    analyzer.add_argument("--analyzer", action="append", help="Имя анализатора; можно повторять")
+    analyzer.add_argument("--with-declaration", action="store_true", help="Подключить третий анализатор для защиты")
+    args = parser.parse_args(argv)
+    app = build_application()
+    total = ImportSummary()
+    try:
+        assignments = load_assignments(args.assignments) if args.command == "analyze" else {}
+        paths = args.files if args.command == "import" else [args.file]
+        for path in paths:
+            summary = import_source(JSONLSource(path), app.submissions)
+            total.accepted.extend(summary.accepted)
+            total.duplicate.extend(summary.duplicate)
+            total.errors.extend({"source": str(path), **e} for e in summary.errors)
+        output = total.to_dict()
+        failed = bool(total.errors)
+        if args.command == "analyze":
+            if args.with_declaration:
+                load_plugins(app.registry)
+            names = args.analyzer or ["length", "template"]
+            if args.with_declaration and "declaration" not in names:
+                names = [*names, "declaration"]
+            reports: list[dict[str, object]] = []
+            errors: list[dict[str, str]] = []
+            for submission_id in dict.fromkeys(total.accepted + total.duplicate):
+                value = app.repository.get(submission_id)
+                assert value is not None
+                for name in names:
+                    try:
+                        if value.assignment_id not in assignments:
+                            raise AnalysisFailure("Не найдены требования задания")
+                        report = app.analysis.run(submission_id, name, AnalysisContext(assignments[value.assignment_id]))
+                    except AnalysisFailure as exc:
+                        errors.append({"code": "analysis_error", "field": "analyzer", "message": str(exc),
+                                       "submission_id": submission_id, "analyzer_id": name})
+                    else:
+                        reports.append(asdict(report))
+            output = {"import": output, "reports": reports, "analysis_errors": errors}
+            failed = failed or bool(errors)
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+        return int(failed)
+    except AnalysisFailure as exc:
+        print(json.dumps({"code": "analysis_error", "field": "plugin", "message": str(exc)}, ensure_ascii=False))
+        return 2
+    except SubmissionError as exc:
+        print(json.dumps(exc.to_dict(), ensure_ascii=False))
+        return 2
+    except (OSError, UnicodeError) as exc:
+        print(json.dumps({"code": "io_error", "field": "file", "message": str(exc)}, ensure_ascii=False))
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

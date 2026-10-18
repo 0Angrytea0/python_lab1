@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "install": {
+      "exit_code": 0,
+      "outside_project_directory": true
+    },
+    "dependencies": {
+      "exit_code": 0,
+      "outside_project_directory": true
+    },
+    "tests": {
+      "exit_code": 0,
+      "outside_project_directory": true
+    },
+    "entry-point": {
+      "exit_code": 0,
+      "outside_project_directory": true
+    },
+    "console-script": {
+      "exit_code": 0,
+      "outside_project_directory": true
+    },
+    "verification": {
+      "exit_code": 0,
+      "outside_project_directory": true
+    },
+    "defense-demo": {
+      "exit_code": 0,
+      "outside_project_directory": true
+    }
+  },
+  "python": "C:\\Users\\Angrytea\\Documents\\Codex\\2026-10-18\\new-chat\\work\\lab1-check-venv\\Scripts\\python.exe",
+  "build_environment": {
+    "pip": "26.2.1",
+    "setuptools": "84.0.0",
+    "wheel": "0.48.0"
+  },
+  "data_sha256": {
+    "assignments.json": "33d062bfccf95f78e8901428ae5eba8f5d2259f05289bf9b44a49f2fcb66943d",
+    "invalid_submissions.jsonl": "3c1db60f899f993440cc528d16f8e6c2fae0f6aa4265291743be778ae36dd608",
+    "mixed.jsonl": "fc3e52913ff6da90f4fc8bfb05418ae243866e89dbc8bdbd09b0558e416887f7",
+    "submissions.jsonl": "9d9add3a8260ae7a518c5a5b960c43950e25d13089b91b2a3c6c5b0539ab9164"
+  },
+  "wheel_source_match": true,
+  "data_reproduction_match": true
+}

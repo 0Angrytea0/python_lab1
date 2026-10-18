@@ -1,0 +1,12 @@
+{
+  "test_count": 45,
+  "end_to_end": {
+    "accepted": 12,
+    "duplicate": 12,
+    "reports": 24,
+    "reports_with_plugin": 36,
+    "submissions_with_allowed_template": 9
+  },
+  "import_median_ms": 0.7065499958116561,
+  "analysis_median_ms": 4.328750015702099
+}

@@ -1,0 +1,107 @@
+{
+  "import": {
+    "accepted": [
+      "sub-001",
+      "sub-002",
+      "sub-003",
+      "sub-004",
+      "sub-005",
+      "sub-006",
+      "sub-007",
+      "sub-008",
+      "sub-009",
+      "sub-010",
+      "sub-011",
+      "sub-012"
+    ],
+    "duplicate": [],
+    "errors": []
+  },
+  "reports": [],
+  "analysis_errors": [
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-001",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-002",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-003",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-004",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-005",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-006",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-007",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-008",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-009",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-010",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-011",
+      "analyzer_id": "unknown"
+    },
+    {
+      "code": "analysis_error",
+      "field": "analyzer",
+      "message": "Неизвестный анализатор: unknown",
+      "submission_id": "sub-012",
+      "analyzer_id": "unknown"
+    }
+  ]
+}

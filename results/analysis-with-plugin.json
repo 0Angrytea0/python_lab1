@@ -1,0 +1,1070 @@
+{
+  "import": {
+    "accepted": [
+      "sub-001",
+      "sub-002",
+      "sub-003",
+      "sub-004",
+      "sub-005",
+      "sub-006",
+      "sub-007",
+      "sub-008",
+      "sub-009",
+      "sub-010",
+      "sub-011",
+      "sub-012"
+    ],
+    "duplicate": [],
+    "errors": []
+  },
+  "reports": [
+    {
+      "report_id": "f450ddc9-7740-49bd-aeb2-9808686adfe4",
+      "submission_id": "sub-001",
+      "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-001",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-001",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-001",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-001",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=3. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.082371+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "b4962f4e-a9df-4060-8284-e3caa52c9269",
+      "submission_id": "sub-001",
+      "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-001",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.082371+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "634b884e-5527-44e2-b128-6a523c4d356a",
+      "submission_id": "sub-001",
+      "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.082371+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "842e8aea-dac6-4ce2-8b1c-68545181fb62",
+      "submission_id": "sub-002",
+      "submission_hash": "35aebdfb3c80e3d6d3e6cd3d92cf35dbe728a27278a24a637ebdb598c402928d",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-002",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-002",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-002",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-002",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=3. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.083378+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "2a2f6022-8ecf-4c23-ac45-b8d6890b4aa6",
+      "submission_id": "sub-002",
+      "submission_hash": "35aebdfb3c80e3d6d3e6cd3d92cf35dbe728a27278a24a637ebdb598c402928d",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-002",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.083378+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "1b377b07-05d9-407e-900a-cadaa3bfbbba",
+      "submission_id": "sub-002",
+      "submission_hash": "35aebdfb3c80e3d6d3e6cd3d92cf35dbe728a27278a24a637ebdb598c402928d",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.083378+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "34f5504b-1628-4c3a-92a8-5ed26198da61",
+      "submission_id": "sub-003",
+      "submission_hash": "ec9f909a199691e2d2ac5d10600cfcbf04474c2393e959103a9902ca6a7659da",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-003",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-003",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-003",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-003",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=3. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.083378+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "62ae17ac-89a1-4dee-8e56-ba530e6ebe81",
+      "submission_id": "sub-003",
+      "submission_hash": "ec9f909a199691e2d2ac5d10600cfcbf04474c2393e959103a9902ca6a7659da",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-003",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.084383+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "426f30a8-c1b9-40a6-b32b-9f18928f84ed",
+      "submission_id": "sub-003",
+      "submission_hash": "ec9f909a199691e2d2ac5d10600cfcbf04474c2393e959103a9902ca6a7659da",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Декларация заполнена: инструмент - учебный помощник; цель - обсуждение решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.084383+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "fcc66da3-f73e-444a-aa9d-5281eab540c4",
+      "submission_id": "sub-004",
+      "submission_hash": "6272ba33fd89f2bd44982089e0ac6e4662ca8bf067bd8e285da178c91fbadc39",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-004",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            },
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            },
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 6,
+              "end_line": 6
+            },
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 7,
+              "end_line": 7
+            },
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 8,
+              "end_line": 8
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=7. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.084383+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "a4737e2d-fd46-4098-b6eb-7ffefdd5472b",
+      "submission_id": "sub-004",
+      "submission_hash": "6272ba33fd89f2bd44982089e0ac6e4662ca8bf067bd8e285da178c91fbadc39",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-004",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.084383+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "c7df7561-c60e-42a1-88e7-4a935a91d38d",
+      "submission_id": "sub-004",
+      "submission_hash": "6272ba33fd89f2bd44982089e0ac6e4662ca8bf067bd8e285da178c91fbadc39",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.084383+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "4a53eeaf-823f-4365-aa9d-8ef6868ef1f1",
+      "submission_id": "sub-005",
+      "submission_hash": "d10948d01bd1ec226c454ac16176751cba5d2c4c77a79390f28fb44eda7b9843",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-005",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-005",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-005",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-005",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=3. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.084383+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "769c8167-05b8-4817-bc9b-47ff25f50f32",
+      "submission_id": "sub-005",
+      "submission_hash": "d10948d01bd1ec226c454ac16176751cba5d2c4c77a79390f28fb44eda7b9843",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-005",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.085619+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "b3bd29b8-fae1-4343-a196-eabc64887375",
+      "submission_id": "sub-005",
+      "submission_hash": "d10948d01bd1ec226c454ac16176751cba5d2c4c77a79390f28fb44eda7b9843",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.085619+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "4d212281-eb19-4734-9cbe-63e51d597b0c",
+      "submission_id": "sub-006",
+      "submission_hash": "9ce8b5f9178fef0f40c4e3bbe2fe9ee3153a7dd866754723a2e20cadbe40dfb9",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-006",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-006",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-006",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-006",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            },
+            {
+              "submission_id": "sub-006",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=4. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.085619+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "f791f80a-b0ca-4a43-b8f7-3801e6eafdf0",
+      "submission_id": "sub-006",
+      "submission_hash": "9ce8b5f9178fef0f40c4e3bbe2fe9ee3153a7dd866754723a2e20cadbe40dfb9",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-006",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.085619+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "9a30273a-3dff-41ff-9ec9-ef2a9d239ace",
+      "submission_id": "sub-006",
+      "submission_hash": "9ce8b5f9178fef0f40c4e3bbe2fe9ee3153a7dd866754723a2e20cadbe40dfb9",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Декларация заполнена: инструмент - учебный помощник; цель - обсуждение решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.085619+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "30503b75-ba1c-455f-b316-c98bf7c01d19",
+      "submission_id": "sub-007",
+      "submission_hash": "19f270d5603e8df1e07d0e8edb704679db241c35f085806efc4663da6c688b08",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-007",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-007",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-007",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-007",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            },
+            {
+              "submission_id": "sub-007",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=4. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.085619+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "c6300cb8-b79d-41e4-82ae-995670073a0a",
+      "submission_id": "sub-007",
+      "submission_hash": "19f270d5603e8df1e07d0e8edb704679db241c35f085806efc4663da6c688b08",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-007",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "7015d959-723d-43f0-8232-b9b4ee918319",
+      "submission_id": "sub-007",
+      "submission_hash": "19f270d5603e8df1e07d0e8edb704679db241c35f085806efc4663da6c688b08",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "c5b7bd13-31f7-4322-b95b-64a36bb48477",
+      "submission_id": "sub-008",
+      "submission_hash": "8f1694107ebec3de5b1994ddc59aa178228f29854b7ad6d7978de16bc0e213db",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-008",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-008",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-008",
+              "field": "code",
+              "start_line": 2,
+              "end_line": 2
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=2. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "b2d5d90a-1200-4e6c-8459-d364b4317c4e",
+      "submission_id": "sub-008",
+      "submission_hash": "8f1694107ebec3de5b1994ddc59aa178228f29854b7ad6d7978de16bc0e213db",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [],
+          "explanation": "Точное совпадение с разрешённым шаблоном не найдено. Нечёткое сходство не проверялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "48544b79-a5f3-4997-b820-3050f8690c17",
+      "submission_id": "sub-008",
+      "submission_hash": "8f1694107ebec3de5b1994ddc59aa178228f29854b7ad6d7978de16bc0e213db",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "b22882a2-2f8b-479e-a284-37194baba52e",
+      "submission_id": "sub-009",
+      "submission_hash": "2fd18d05e43b05a20fef76d43a66907f2a5d5308aee86edb141da66304cb5b65",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-009",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-009",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=1. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "fb8c9337-9ba5-4ac4-9ee6-4abe3761c805",
+      "submission_id": "sub-009",
+      "submission_hash": "2fd18d05e43b05a20fef76d43a66907f2a5d5308aee86edb141da66304cb5b65",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [],
+          "explanation": "Точное совпадение с разрешённым шаблоном не найдено. Нечёткое сходство не проверялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "99d171ed-7f4f-4446-a652-53b2222278d4",
+      "submission_id": "sub-009",
+      "submission_hash": "2fd18d05e43b05a20fef76d43a66907f2a5d5308aee86edb141da66304cb5b65",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "15ae8ef7-76f6-4366-898f-7718dde408d5",
+      "submission_id": "sub-010",
+      "submission_hash": "5cff593508ac95d7e84af358d2972a23643af4d40cb0a5cc5553cef189774a92",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-010",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-010",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-010",
+              "field": "code",
+              "start_line": 2,
+              "end_line": 2
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=2. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.086621+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "3d94203d-fb29-4926-9c85-3e284d38ca28",
+      "submission_id": "sub-010",
+      "submission_hash": "5cff593508ac95d7e84af358d2972a23643af4d40cb0a5cc5553cef189774a92",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [],
+          "explanation": "Точное совпадение с разрешённым шаблоном не найдено. Нечёткое сходство не проверялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.088126+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "9acdb036-6c35-4d90-9844-bf4adc579ae5",
+      "submission_id": "sub-010",
+      "submission_hash": "5cff593508ac95d7e84af358d2972a23643af4d40cb0a5cc5553cef189774a92",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.088126+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "7567e8f3-5c8a-443f-83ae-27b174cb119a",
+      "submission_id": "sub-011",
+      "submission_hash": "4595bf408e39b88b69d867f4a9dee26df664588b50b142e96c4906515b1deb3f",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-011",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            },
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            },
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 6,
+              "end_line": 6
+            },
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 7,
+              "end_line": 7
+            },
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 8,
+              "end_line": 8
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=7. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.088126+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "af32da38-5dc0-4bef-af03-43e36fba4610",
+      "submission_id": "sub-011",
+      "submission_hash": "4595bf408e39b88b69d867f4a9dee26df664588b50b142e96c4906515b1deb3f",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-011",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.088126+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "4c5ed9fb-2577-40f2-9b85-72b30b2fb9f9",
+      "submission_id": "sub-011",
+      "submission_hash": "4595bf408e39b88b69d867f4a9dee26df664588b50b142e96c4906515b1deb3f",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.088126+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "5d171e42-5b36-40a0-89cb-2bdf83aa39a7",
+      "submission_id": "sub-012",
+      "submission_hash": "ed1c7901b3fe14381e6c77cd303f0b004199f96e52f87f84731f6b40be658a09",
+      "analyzer_id": "length",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-012",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-012",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "submission_id": "sub-012",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            {
+              "submission_id": "sub-012",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          ],
+          "explanation": "Непустые строки: text=1, code=3. Длина не оценивает корректность решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.088126+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "9987d943-cdd9-4249-a80a-b68c3057092d",
+      "submission_id": "sub-012",
+      "submission_hash": "ed1c7901b3fe14381e6c77cd303f0b004199f96e52f87f84731f6b40be658a09",
+      "analyzer_id": "template",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "similarity",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-012",
+              "field": "code",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.089135+00:00",
+      "review_required": false
+    },
+    {
+      "report_id": "429f30c2-5483-4fac-9d35-ff3427a70ba4",
+      "submission_id": "sub-012",
+      "submission_hash": "ed1c7901b3fe14381e6c77cd303f0b004199f96e52f87f84731f6b40be658a09",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Использование ИИ не заявлено. Авторство автоматически не определялось."
+        }
+      ],
+      "created_at": "2026-10-18T15:07:33.089135+00:00",
+      "review_required": false
+    }
+  ],
+  "analysis_errors": []
+}

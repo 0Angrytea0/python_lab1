@@ -1,0 +1,271 @@
+{
+  "validation": [
+    {
+      "code": "schema_error",
+      "field": "schema_version",
+      "message": "Ожидается int; bool не допускается",
+      "input_unchanged": true
+    },
+    {
+      "code": "unsupported_version",
+      "field": "schema_version",
+      "message": "Поддерживается версия 1",
+      "input_unchanged": true
+    },
+    {
+      "code": "schema_error",
+      "field": "code",
+      "message": "Ожидается строка",
+      "input_unchanged": true
+    },
+    {
+      "code": "schema_error",
+      "field": "submitted_at",
+      "message": "Часовой пояс обязателен",
+      "input_unchanged": true
+    },
+    {
+      "code": "schema_error",
+      "field": "student_id",
+      "message": "Строка должна быть непустой",
+      "input_unchanged": true
+    },
+    {
+      "code": "schema_error",
+      "field": "unknown",
+      "message": "Неизвестное поле",
+      "input_unchanged": true
+    },
+    {
+      "code": "schema_error",
+      "field": "text/code",
+      "message": "Текст или код должны быть непустыми",
+      "input_unchanged": true
+    },
+    {
+      "code": "schema_error",
+      "field": "ai_declaration",
+      "message": "При used=true нужны tool и purpose",
+      "input_unchanged": true
+    }
+  ],
+  "acceptance": {
+    "first_status": "accepted",
+    "second_status": "duplicate",
+    "same_saved_object": true,
+    "repository_size": 1,
+    "conflict": {
+      "code": "conflict",
+      "field": "submission_id",
+      "message": "Для новой версии нужен новый submission_id"
+    },
+    "original_preserved": true,
+    "input_unchanged": true
+  },
+  "sources": {
+    "InMemorySource": {
+      "records": 12,
+      "raw_matches": true,
+      "line_numbers_match": true,
+      "accepted": 12,
+      "errors": 0
+    },
+    "JSONLSource": {
+      "records": 12,
+      "raw_matches": true,
+      "line_numbers_match": true,
+      "accepted": 12,
+      "errors": 0
+    },
+    "StringIOSource": {
+      "records": 12,
+      "raw_matches": true,
+      "line_numbers_match": true,
+      "accepted": 12,
+      "errors": 0
+    }
+  },
+  "stringio_resource": {
+    "closed_by_source": false,
+    "position_restored": true,
+    "closed_by_owner": true
+  },
+  "missing_explanation_report": {
+    "report_id": "18a75c43-1282-4722-b0ce-8c01f74ed0e0",
+    "submission_id": "sub-001",
+    "submission_hash": "79fd617b30461b2434696ca8972d638e19cef68e8049279224adba9541e2d889",
+    "analyzer_id": "missing-explanation",
+    "analyzer_version": "1.0",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "findings": [
+      {
+        "kind": "rubric_feedback",
+        "score": null,
+        "evidence": [
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 2,
+            "end_line": 2
+          }
+        ],
+        "explanation": "Код есть, пояснение в text отсутствует. Нужна проверка."
+      }
+    ],
+    "created_at": "2026-10-18T15:04:06.471487+00:00",
+    "review_required": true
+  },
+  "length_report": {
+    "report_id": "1d643878-0539-4f33-ac15-fbfb6800da19",
+    "submission_id": "sub-001",
+    "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+    "analyzer_id": "length",
+    "analyzer_version": "1.0",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "findings": [
+      {
+        "kind": "rubric_feedback",
+        "score": null,
+        "evidence": [
+          {
+            "submission_id": "sub-001",
+            "field": "text",
+            "start_line": 1,
+            "end_line": 1
+          },
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 1,
+            "end_line": 1
+          },
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 3,
+            "end_line": 3
+          },
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 4,
+            "end_line": 4
+          }
+        ],
+        "explanation": "Непустые строки: text=1, code=3. Длина не оценивает корректность решения."
+      }
+    ],
+    "created_at": "2026-10-18T15:04:06.462685+00:00",
+    "review_required": false
+  },
+  "template_report": {
+    "report_id": "58d811b9-4cd8-4a03-a7fc-e8c9d6458811",
+    "submission_id": "sub-001",
+    "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+    "analyzer_id": "template",
+    "analyzer_version": "1.0",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "findings": [
+      {
+        "kind": "similarity",
+        "score": null,
+        "evidence": [
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 1,
+            "end_line": 1
+          }
+        ],
+        "explanation": "Найдено разрешённых блоков шаблона: 1. Совпадение разрешено и не доказывает плагиат."
+      }
+    ],
+    "created_at": "2026-10-18T15:04:06.462685+00:00",
+    "review_required": false
+  },
+  "analysis_input_unchanged": true,
+  "resources": {
+    "normal": {
+      "records_read": 12,
+      "file_closed": true,
+      "error": null
+    },
+    "early_exit": {
+      "records_read": 1,
+      "file_closed": true,
+      "error": null
+    },
+    "exception": {
+      "records_read": 1,
+      "file_closed": true,
+      "error": "Ошибка потребителя"
+    }
+  },
+  "analyzer_failure": {
+    "exception": "AnalysisFailure",
+    "message": "Ошибка анализатора failing: RuntimeError",
+    "cause": "RuntimeError",
+    "original_preserved": true
+  },
+  "invalid_evidence": {
+    "start_line": 0,
+    "end_line": 1,
+    "exception": "AnalysisFailure",
+    "message": "Evidence выходит за границы исходного содержимого"
+  },
+  "configuration": {
+    "old_config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "new_config_hash": "3c2109f5ce6b9f137bc8d18f1eb2e6ce3187ffda94194275d7a38474ffe9d900",
+    "error": "Отчёт относится к другой конфигурации"
+  },
+  "extension": {
+    "before_registration": "Неизвестный анализатор: declaration",
+    "registered": [
+      "declaration"
+    ],
+    "entry_points": [
+      {
+        "name": "declaration",
+        "object": "school_declaration.plugin:DeclarationAnalyzer",
+        "distribution": "school-lab-declaration"
+      }
+    ],
+    "same_service_instance": true,
+    "service_source_unchanged": true,
+    "service_source_sha256": "179b1d70c3e26705c0863efbef43955d7d6f819c7002f3652ee6164c616c5f84",
+    "input_declaration": {
+      "used": true,
+      "tool": "учебный помощник",
+      "purpose": "обсуждение решения",
+      "verified_by_student": true
+    },
+    "report": {
+      "report_id": "16827906-9eab-4e8d-bd1d-3cc94dc4531f",
+      "submission_id": "sub-003",
+      "submission_hash": "ec9f909a199691e2d2ac5d10600cfcbf04474c2393e959103a9902ca6a7659da",
+      "analyzer_id": "declaration",
+      "analyzer_version": "1.0",
+      "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [],
+          "explanation": "Декларация заполнена: инструмент - учебный помощник; цель - обсуждение решения."
+        }
+      ],
+      "created_at": "2026-10-18T15:04:06.478878+00:00",
+      "review_required": false
+    }
+  },
+  "timing_contract": {
+    "result": 3,
+    "name_preserved": true,
+    "doc_preserved": true,
+    "signature_preserved": true,
+    "annotations_preserved": true,
+    "wrapped_points_to_original": true,
+    "exception_preserved": "ValueError",
+    "measurement_count": 2
+  }
+}

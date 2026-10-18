@@ -1,0 +1,4 @@
+Processing c:\users\angrytea\documents\codex\2026-10-18\new-chat\work\lab1-update\dist\school_lab_core-1.0.0-py3-none-any.whl
+Processing c:\users\angrytea\documents\codex\2026-10-18\new-chat\work\lab1-update\dist\school_lab_declaration-1.0.0-py3-none-any.whl
+Installing collected packages: school-lab-declaration, school-lab-core
+Successfully installed school-lab-core-1.0.0 school-lab-declaration-1.0.0

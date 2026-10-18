@@ -1,0 +1,344 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "executable": "C:\\Users\\Angrytea\\Desktop\\python\\python_lab1\\.venv\\Scripts\\python.exe"
+  },
+  "test_count": 45,
+  "checks": {
+    "tests": {
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    "valid-import": {
+      "command": "python -m school_lab import data/submissions.jsonl",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    "duplicate-import": {
+      "command": "python -m school_lab import data/submissions.jsonl data/submissions.jsonl",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    "invalid-import": {
+      "command": "python -m school_lab import data/invalid_submissions.jsonl",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    "mixed-import": {
+      "command": "python -m school_lab import data/mixed.jsonl",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    "analysis": {
+      "command": "python -m school_lab analyze data/submissions.jsonl --assignments data/assignments.json",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    "analysis-with-plugin": {
+      "command": "python -m school_lab analyze data/submissions.jsonl --assignments data/assignments.json --with-declaration",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    "missing-explanation": {
+      "command": "python -m school_lab analyze data/submissions.jsonl --assignments data/assignments.json --analyzer missing-explanation",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    "unknown-analyzer": {
+      "command": "python -m school_lab analyze data/submissions.jsonl --assignments data/assignments.json --analyzer unknown",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    }
+  },
+  "end_to_end": {
+    "accepted": 12,
+    "duplicate": 12,
+    "reports": 24,
+    "reports_with_plugin": 36,
+    "submissions_with_allowed_template": 9
+  },
+  "measurements": {
+    "corpus_records": 12,
+    "repeats": 50,
+    "import_12_median_ms": 0.7724500028416514,
+    "analyze_24_median_ms": 4.463599994778633,
+    "plain_count_median_ms_per_call": 0.0012499700009357185,
+    "timed_count_median_ms_per_call": 0.003033749997848645,
+    "timer_batches": 7,
+    "calls_per_batch": 10000,
+    "import_samples": [
+      {
+        "function": "import_once",
+        "duration_ms": 0.8907000301405787
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.7105999975465238
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6939999875612557
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.880099949426949
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.0028000106103718
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.7897000177763402
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.7695000385865569
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6671000155620277
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.775399967096746
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6988999666646123
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6519000162370503
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6652000010944903
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.7664000149816275
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6473000394180417
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6742999539710581
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6480999873019755
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.9606999810785055
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.680500001180917
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6645999965257943
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6420999998226762
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6471999804489315
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.666600011754781
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6435999530367553
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6455000257119536
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.7396000437438488
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.658900011330843
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.0966999689117074
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.6621999675408006
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.1693999986164272
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.3076000032015145
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.576300011947751
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.123499998357147
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.8138000266626477
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.9092999971471727
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.4486999716609716
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.038299989886582
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.8078999817371368
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.0272999643348157
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6995999719947577
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.7477999897673726
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.8057999657467008
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6580000044777989
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.9058000287041068
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.8242000476457179
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 1.0992999887093902
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.8088999893516302
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.8054000209085643
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.8181000011973083
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.7136000203900039
+      },
+      {
+        "function": "import_once",
+        "duration_ms": 0.6900000153109431
+      }
+    ],
+    "analysis_samples_ms": [
+      4.031099961139262,
+      3.7935000145807862,
+      7.753100013360381,
+      5.48200000775978,
+      6.239699956495315,
+      4.582000023219734,
+      3.5463999956846237,
+      4.48479998158291,
+      4.223199968691915,
+      5.185300018638372,
+      3.544400038663298,
+      4.999099997803569,
+      5.840800004079938,
+      5.599400028586388,
+      4.702200007159263,
+      5.551700014621019,
+      3.5567000159062445,
+      3.7857999559491873,
+      3.4961000201292336,
+      6.498900009319186,
+      4.43149998318404,
+      4.442400007974356,
+      4.550800018478185,
+      4.188899998553097,
+      3.565700026229024,
+      4.661999992094934,
+      6.9620999856851995,
+      3.578400006517768,
+      4.742800025269389,
+      3.7854999536648393,
+      4.251700011081994,
+      3.543499973602593,
+      3.562400001101196,
+      6.835600011982024,
+      4.367399960756302,
+      4.7144999844022095,
+      4.004099988378584,
+      3.541400015819818,
+      3.6752999876625836,
+      3.517200006172061,
+      3.5914999898523092,
+      5.696299951523542,
+      6.313899997621775,
+      4.511200007982552,
+      4.294699989259243,
+      4.702799953520298,
+      4.599299980327487,
+      5.434399994555861,
+      3.859699994791299,
+      4.626000009011477
+    ],
+    "plain_batches_ms_per_call": [
+      0.0012021100032143296,
+      0.0012175899988505988,
+      0.0015706099977251143,
+      0.0012426400033291429,
+      0.0015955100010614843,
+      0.0012499700009357185,
+      0.0014022499963175505
+    ],
+    "timed_batches_ms_per_call": [
+      0.0027007600001525134,
+      0.00307901999913156,
+      0.003159379999851808,
+      0.003033749997848645,
+      0.0029250900028273464,
+      0.0036922300001606344,
+      0.002965410001343116
+    ]
+  }
+}

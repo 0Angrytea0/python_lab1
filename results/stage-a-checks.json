@@ -1,0 +1,14 @@
+{
+  "stage-a-tests": {
+    "exit_code": 0,
+    "expected": 0
+  },
+  "stage-a-import": {
+    "exit_code": 0,
+    "expected": 0
+  },
+  "stage-a-mixed": {
+    "exit_code": 1,
+    "expected": 1
+  }
+}

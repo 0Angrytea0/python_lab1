@@ -1,0 +1,62 @@
+{
+  "accepted": [],
+  "duplicate": [],
+  "errors": [
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 1,
+      "code": "schema_error",
+      "field": "schema_version",
+      "message": "Ожидается int; bool не допускается"
+    },
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 2,
+      "code": "unsupported_version",
+      "field": "schema_version",
+      "message": "Поддерживается версия 1"
+    },
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 3,
+      "code": "schema_error",
+      "field": "code",
+      "message": "Ожидается строка"
+    },
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 4,
+      "code": "schema_error",
+      "field": "submitted_at",
+      "message": "Часовой пояс обязателен"
+    },
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 5,
+      "code": "schema_error",
+      "field": "student_id",
+      "message": "Строка должна быть непустой"
+    },
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 6,
+      "code": "schema_error",
+      "field": "unknown",
+      "message": "Неизвестное поле"
+    },
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 7,
+      "code": "schema_error",
+      "field": "text/code",
+      "message": "Текст или код должны быть непустыми"
+    },
+    {
+      "source": "data\\invalid_submissions.jsonl",
+      "line_no": 8,
+      "code": "schema_error",
+      "field": "ai_declaration",
+      "message": "При used=true нужны tool и purpose"
+    }
+  ]
+}
