@@ -1,0 +1,12 @@
+[
+  {
+    "assignment_id": "other-task",
+    "allowed_template": "from typing import Iterable",
+    "requirements": []
+  },
+  {
+    "assignment_id": "squares",
+    "allowed_template": "from typing import Iterable",
+    "requirements": []
+  }
+]

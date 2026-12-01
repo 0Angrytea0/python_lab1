@@ -9,10 +9,11 @@ from school_lab.errors import AnalysisFailure, SubmissionError
 from school_lab.importing import ImportSummary, import_source
 from school_lab.models import AnalysisContext
 from school_lab.sources import JSONLSource
+from school_lab.similarity_search import search
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="ЛР 1: приём и анализ сдач")
+    parser = argparse.ArgumentParser(description="Приём и анализ учебных сдач")
     commands = parser.add_subparsers(dest="command", required=True)
     importer = commands.add_parser("import", help="Импортировать файлы в один in-memory репозиторий")
     importer.add_argument("files", type=Path, nargs="+")
@@ -21,10 +22,21 @@ def main(argv: list[str] | None = None) -> int:
     analyzer.add_argument("--assignments", type=Path, required=True)
     analyzer.add_argument("--analyzer", action="append", help="Имя анализатора; можно повторять")
     analyzer.add_argument("--with-declaration", action="store_true", help="Подключить третий анализатор для защиты")
+    similarity = commands.add_parser("compare", help="Найти похожие сдачи одного задания")
+    similarity.add_argument("file", type=Path)
+    similarity.add_argument("--assignments", type=Path, required=True)
+    similarity.add_argument("--query", required=True, help="Идентификатор исходной сдачи")
+    similarity.add_argument("--top", type=int, default=5)
+    similarity.add_argument("--method", choices=("token", "ast"), default="token")
+    similarity.add_argument("--lecture", action="store_true", help="Корпус в формате лекции с полем source")
     args = parser.parse_args(argv)
     app = build_application()
     total = ImportSummary()
     try:
+        if args.command == "compare":
+            result = search(args.file, args.assignments, args.query, args.top, args.method, args.lecture)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return int(bool(result["input_errors"]))
         assignments = load_assignments(args.assignments) if args.command == "analyze" else {}
         paths = args.files if args.command == "import" else [args.file]
         for path in paths:
