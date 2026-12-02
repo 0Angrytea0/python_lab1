@@ -11,9 +11,9 @@ from school_lab.similarity_search import iter_documents, search
 from school_lab.sources import InMemorySource
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-LECTURE = DATA / "lab2" / "lecture.jsonl"
+CORPUS = DATA / "lab2" / "corpus.jsonl"
 ASSIGNMENTS = DATA / "lab2" / "assignments.json"
-ROWS = {row["submission_id"]: row for row in map(json.loads, LECTURE.read_text(encoding="utf-8").splitlines())}
+ROWS = {row["submission_id"]: row for row in map(json.loads, CORPUS.read_text(encoding="utf-8").splitlines())}
 TEMPLATE = load_assignments(ASSIGNMENTS)["squares"].allowed_template
 
 
@@ -79,14 +79,14 @@ class SimilarityTests(unittest.TestCase):
         self.assertLess(compare(features("s1", "ast"), extract_features(changed, TEMPLATE, "ast")).score, 1)
 
     def test_query_filters_and_stable_order(self) -> None:
-        result = search(LECTURE, ASSIGNMENTS, "s1", 50, lecture=True)
+        result = search(CORPUS, ASSIGNMENTS, "s1", 50, corpus=True)
         self.assertEqual(result["indexed"], 25)
         self.assertEqual(result["same_student_versions"], ["s6"])
         self.assertEqual(result["eligible"], 22)
         top = result["top"]
         self.assertTrue({"s1", "s6", "s7"}.isdisjoint(x["right_id"] for x in top))
         self.assertEqual(top, sorted(top, key=lambda x: (-x["score"], x["right_id"])))
-        self.assertEqual(search(LECTURE, ASSIGNMENTS, "s1", 1, lecture=True)["top"], top[:1])
+        self.assertEqual(search(CORPUS, ASSIGNMENTS, "s1", 1, corpus=True)["top"], top[:1])
 
     def test_iterator_is_lazy_and_preserves_first_version(self) -> None:
         first = ROWS["s1"]
@@ -99,10 +99,10 @@ class SimilarityTests(unittest.TestCase):
             self.assertEqual([x.submission_id for x in documents], ["s2"])
         self.assertEqual([(x["line_no"], x["code"]) for x in errors], [(3, "conflict"), (4, "schema_error")])
 
-    def test_lecture_pairs_keep_families_together(self) -> None:
+    def test_corpus_pairs_keep_families_together(self) -> None:
         families = {}
         pairs = set()
-        for line in (LECTURE.parent / "lecture_pairs.jsonl").read_text(encoding="utf-8").splitlines():
+        for line in (CORPUS.parent / "corpus_pairs.jsonl").read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             a, b = ROWS[row["left_id"]], ROWS[row["right_id"]]
             self.assertEqual(a["assignment_id"], b["assignment_id"])

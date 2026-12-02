@@ -1,0 +1,5 @@
+{"submission_id": "short_a", "student_id": "fixture-short_a", "assignment_id": "template-example", "family_id": "fixture-short_a", "source": "from typing import Iterable\nx = 1\n", "parent_id": null}
+{"submission_id": "short_b", "student_id": "fixture-short_b", "assignment_id": "template-example", "family_id": "fixture-short_b", "source": "from typing import Iterable\ny = 2\n", "parent_id": null}
+{"submission_id": "standard_a", "student_id": "fixture-standard_a", "assignment_id": "positive", "family_id": "fixture-standard_a", "source": "def is_positive(x):\n    return x > 0\n", "parent_id": null}
+{"submission_id": "standard_b", "student_id": "fixture-standard_b", "assignment_id": "positive", "family_id": "fixture-standard_b", "source": "def is_positive(x):\n    return x > 0\n", "parent_id": null}
+{"submission_id": "changed_operator", "student_id": "fixture-changed_operator", "assignment_id": "squares", "family_id": "family-a", "source": "from typing import Iterable\n\ndef solve(values):\n    total = 0\n    for value in values:\n        if value <= 0:\n            total += value * value\n    return total\n", "parent_id": "s1"}

@@ -236,7 +236,7 @@ class RegistryAndServiceTests(unittest.TestCase):
 
 
 class AssignmentTests(unittest.TestCase):
-    def test_valid_assignment_from_lecture(self):
+    def test_valid_assignment_from_file(self):
         assignment = load_assignments(DATA / "assignments.json")["assignment-01"]
         self.assertEqual(assignment.allowed_template, "from typing import Iterable\n")
         self.assertEqual(assignment.requirements, ("Наличие функции solve",))

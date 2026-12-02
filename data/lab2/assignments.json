@@ -8,5 +8,15 @@
     "assignment_id": "squares",
     "allowed_template": "from typing import Iterable",
     "requirements": []
+  },
+  {
+    "assignment_id": "positive",
+    "allowed_template": "",
+    "requirements": []
+  },
+  {
+    "assignment_id": "template-example",
+    "allowed_template": "from typing import Iterable",
+    "requirements": []
   }
 ]

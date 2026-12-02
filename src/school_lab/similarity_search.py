@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from school_lab.assignments import load_assignments
@@ -19,7 +20,7 @@ class Document:
     features: Features
 
 
-def lecture_record(raw: object) -> tuple[str, str, str, str, str]:
+def corpus_record(raw: object) -> tuple[str, str, str, str, str]:
     data = require_object(raw, "submission")
     required = frozenset({"submission_id", "student_id", "assignment_id", "family_id", "source"})
     if "parent_id" in data:
@@ -35,14 +36,15 @@ def lecture_record(raw: object) -> tuple[str, str, str, str, str]:
 
 
 def iter_documents(records: Iterator[SourceRecord], assignments: dict[str, Assignment],
-                   method: str, lecture: bool, errors: list[dict]) -> Iterator[Document]:
+                   method: str, corpus: bool, errors: list[dict], cache_size: int = 32) -> Iterator[Document]:
+    features_for = lru_cache(maxsize=cache_size)(extract_features) if cache_size else extract_features
     seen: dict[str, str] = {}
     for record in records:
         try:
             if record.error is not None:
                 raise record.error
-            if lecture:
-                sid, student, aid, code, digest = lecture_record(record.raw)
+            if corpus:
+                sid, student, aid, code, digest = corpus_record(record.raw)
             else:
                 submission = parse_submission(record.raw)
                 sid, student, aid = submission.submission_id, submission.student_id, submission.assignment_id
@@ -54,20 +56,20 @@ def iter_documents(records: Iterator[SourceRecord], assignments: dict[str, Assig
                     raise SubmissionError("conflict", "submission_id", f"Изменено содержимое сдачи {sid}")
                 continue
             seen[sid] = digest
-            features = extract_features(code, assignments[aid].allowed_template, method)
+            features = features_for(code, assignments[aid].allowed_template, method)
             yield Document(sid, student, aid, features)
         except SubmissionError as exc:
             errors.append({"line_no": record.line_no, **exc.to_dict()})
 
 
 def search(path: Path, assignment_path: Path, query_id: str, k: int,
-           method: str = "token", lecture: bool = False) -> dict:
+           method: str = "token", corpus: bool = False) -> dict:
     if k < 1:
         raise SubmissionError("invalid_argument", "top", "Число результатов должно быть положительным")
     assignments = load_assignments(assignment_path)
     errors: list[dict] = []
     with JSONLSource(path).open() as records:
-        documents = {doc.submission_id: doc for doc in iter_documents(records, assignments, method, lecture, errors)}
+        documents = {doc.submission_id: doc for doc in iter_documents(records, assignments, method, corpus, errors)}
     if query_id not in documents:
         raise SubmissionError("unknown_query", "submission_id", f"Сдача {query_id} отсутствует среди принятых")
     query = documents[query_id]

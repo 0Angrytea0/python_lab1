@@ -1,0 +1,141 @@
+{
+  "seed": 42,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "method": "token",
+  "runs": [
+    {
+      "size": 100,
+      "cache_size": 0,
+      "seconds": [
+        0.0170343000208959,
+        0.016922199982218444,
+        0.017456999979913235
+      ],
+      "peak_bytes": [
+        877691,
+        877407,
+        876759
+      ],
+      "median_seconds": 0.0170343000208959,
+      "median_peak_bytes": 877407
+    },
+    {
+      "size": 100,
+      "cache_size": 32,
+      "seconds": [
+        0.006459800060838461,
+        0.0064767999574542046,
+        0.006441800040192902
+      ],
+      "peak_bytes": [
+        288619,
+        288208,
+        287304
+      ],
+      "median_seconds": 0.006459800060838461,
+      "median_peak_bytes": 288208
+    },
+    {
+      "size": 1000,
+      "cache_size": 0,
+      "seconds": [
+        0.16716079995967448,
+        0.174547899980098,
+        0.1690937998937443
+      ],
+      "peak_bytes": [
+        8029894,
+        8032135,
+        8032711
+      ],
+      "median_seconds": 0.1690937998937443,
+      "median_peak_bytes": 8032135
+    },
+    {
+      "size": 1000,
+      "cache_size": 32,
+      "seconds": [
+        0.03055230004247278,
+        0.030337799922563136,
+        0.029937900020740926
+      ],
+      "peak_bytes": [
+        670621,
+        668608,
+        668500
+      ],
+      "median_seconds": 0.030337799922563136,
+      "median_peak_bytes": 668608
+    },
+    {
+      "size": 5000,
+      "cache_size": 0,
+      "seconds": [
+        0.8735983000369743,
+        0.865316899958998,
+        0.8842430000659078
+      ],
+      "peak_bytes": [
+        39714959,
+        39716401,
+        39716926
+      ],
+      "median_seconds": 0.8735983000369743,
+      "median_peak_bytes": 39716401
+    },
+    {
+      "size": 5000,
+      "cache_size": 32,
+      "seconds": [
+        0.13327890005894005,
+        0.13155190006364137,
+        0.12997469992842525
+      ],
+      "peak_bytes": [
+        2234725,
+        2235306,
+        2234569
+      ],
+      "median_seconds": 0.13155190006364137,
+      "median_peak_bytes": 2234725
+    }
+  ],
+  "profiles_1000": {
+    "0": [
+      {
+        "function": "index",
+        "calls": 1,
+        "cumulative_seconds": 0.36023140000000003
+      },
+      {
+        "function": "token_features",
+        "calls": 1000,
+        "cumulative_seconds": 0.21472940000000001
+      },
+      {
+        "function": "extract_features",
+        "calls": 1000,
+        "cumulative_seconds": 0.268438
+      }
+    ],
+    "32": [
+      {
+        "function": "index",
+        "calls": 1,
+        "cumulative_seconds": 0.07264090000000001
+      },
+      {
+        "function": "token_features",
+        "calls": 23,
+        "cumulative_seconds": 0.004665600000000001
+      },
+      {
+        "function": "extract_features",
+        "calls": 23,
+        "cumulative_seconds": 0.0059692
+      }
+    ]
+  }
+}

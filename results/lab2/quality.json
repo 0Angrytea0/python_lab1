@@ -1,0 +1,7550 @@
+{
+  "corpus_hash": "f7d84ad9cee0d1ef13dcd534d77b2634edbb72544fb61c193dc9c3fa049b07bf",
+  "pairs_hash": "8bba2e0176218fc3feca54750f46aa0406eee763fe5271c2cdf7032eed9c1d15",
+  "python": "3.12.14",
+  "seed": 42,
+  "config_hash": "bba0614e18a19c825594fbe0f1de48691147f9677ad2da197496439cd33b7252",
+  "split_by_family": {
+    "eval-family-1": "train",
+    "eval-family-3": "train",
+    "eval-family-2": "validation",
+    "eval-family-4": "validation",
+    "eval-family-0": "test",
+    "eval-family-5": "test",
+    "family-a": "test",
+    "family-b": "test",
+    "family-c": "test",
+    "fixture-short_a": "test",
+    "fixture-short_b": "test",
+    "fixture-standard_a": "test",
+    "fixture-standard_b": "test"
+  },
+  "unpaired_ids": [
+    "s7"
+  ],
+  "methods": {
+    "token": {
+      "threshold": 0.2,
+      "validation": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 9,
+        "pairs": 15,
+        "undefined": 0,
+        "undefined_positive": 0,
+        "undefined_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "operational_recall": 1.0
+      },
+      "test": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 4,
+        "tn": 21,
+        "pairs": 37,
+        "undefined": 0,
+        "undefined_positive": 0,
+        "undefined_rate": 0.0,
+        "precision": 0.9166666666666666,
+        "recall": 0.7333333333333333,
+        "f1": 0.8148148148148148,
+        "operational_recall": 0.7333333333333333
+      },
+      "rows": [
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-1-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value_1",
+                "1:in"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value_1",
+                "55:>="
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-1-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_1",
+                "55::"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_1"
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-3-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-3-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-3-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-1-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_1",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_1"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-3-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-3-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-3-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-2",
+          "right_id": "eval-3-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-2",
+          "right_id": "eval-3-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-2",
+          "right_id": "eval-3-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "train",
+          "left_id": "eval-3-0",
+          "right_id": "eval-3-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value_3",
+                "1:in"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value_3",
+                "55:>="
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-3-0",
+          "right_id": "eval-3-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_3",
+                "55::"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_3"
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-3-1",
+          "right_id": "eval-3-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_3",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_3"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-2-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value_2",
+                "1:in"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value_2",
+                "55:>="
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-2-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_2",
+                "55::"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_2"
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-4-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-4-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-4-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-2-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_2",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_2"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-4-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-4-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-4-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-2",
+          "right_id": "eval-4-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-2",
+          "right_id": "eval-4-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-2",
+          "right_id": "eval-4-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-4-0",
+          "right_id": "eval-4-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value_4",
+                "1:in"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value_4",
+                "55:>="
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-4-0",
+          "right_id": "eval-4-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_4",
+                "55::"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_4"
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-4-1",
+          "right_id": "eval-4-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_4",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_4"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-0-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value_0",
+                "1:in"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value_0",
+                "55:>="
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-0-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_0",
+                "55::"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_0"
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-5-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-5-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-5-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-0-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_0"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-5-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-5-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-5-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                3,
+                4
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-2",
+          "right_id": "eval-5-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-2",
+          "right_id": "eval-5-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                3,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-2",
+          "right_id": "eval-5-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                2,
+                3
+              ],
+              "right_lines": [
+                2,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "eval-5-0",
+          "right_id": "eval-5-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value_5",
+                "1:in"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value_5",
+                "55:>="
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-5-0",
+          "right_id": "eval-5-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_5",
+                "55::"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_5"
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-5-1",
+          "right_id": "eval-5-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.2,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values_5",
+                "55::"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:solve",
+                "55:(",
+                "1:values_5"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value",
+                "1:in"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value",
+                "55:>="
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s3",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                4,
+                5
+              ],
+              "right_lines": [
+                4,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s4",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.023809523809523808,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": 0.019230769230769232,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.7777777777777778,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value",
+                "1:in"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s3",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                4,
+                5
+              ],
+              "right_lines": [
+                4,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s4",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.023809523809523808,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": 0.019230769230769232,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s6",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value",
+                "1:in"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "1:if",
+                "1:value",
+                "55:>="
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.7777777777777778,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value",
+                "1:in"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "s4",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.023809523809523808,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": 0.019230769230769232,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "s6",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.06666666666666667,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                4,
+                5
+              ],
+              "right_lines": [
+                4,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "55:>=",
+                "2:0",
+                "55::"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.043478260869565216,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "55:=",
+                "2:0",
+                "1:for"
+              ],
+              "left_lines": [
+                4,
+                5
+              ],
+              "right_lines": [
+                4,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s4",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.043478260869565216,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:return",
+                "1:sum",
+                "55:("
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s4",
+          "right_id": "s6",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.023809523809523808,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s4",
+          "right_id": "changed_operator",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 0.023809523809523808,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s5",
+          "right_id": "s6",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": 0.019230769230769232,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s5",
+          "right_id": "changed_operator",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": 0.019230769230769232,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s6",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.7777777777777778,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:solve",
+                "55:("
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "1:for",
+                "1:value",
+                "1:in"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "1:in",
+                "1:values",
+                "55::"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "short_a",
+          "right_id": "short_b",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": 0.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "standard_a",
+          "right_id": "standard_b",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "1:def",
+                "1:is_positive",
+                "55:("
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:is_positive",
+                "55:(",
+                "1:x"
+              ],
+              "left_lines": [
+                1,
+                1
+              ],
+              "right_lines": [
+                1,
+                1
+              ]
+            },
+            {
+              "feature": [
+                "1:return",
+                "1:x",
+                "55:>"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        }
+      ]
+    },
+    "ast": {
+      "threshold": 1.0,
+      "validation": {
+        "tp": 6,
+        "fp": 9,
+        "fn": 0,
+        "tn": 0,
+        "pairs": 15,
+        "undefined": 0,
+        "undefined_positive": 0,
+        "undefined_rate": 0.0,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285714,
+        "operational_recall": 1.0
+      },
+      "test": {
+        "tp": 11,
+        "fp": 10,
+        "fn": 4,
+        "tn": 0,
+        "pairs": 37,
+        "undefined": 12,
+        "undefined_positive": 0,
+        "undefined_rate": 0.32432432432432434,
+        "precision": 0.5238095238095238,
+        "recall": 0.7333333333333333,
+        "f1": 0.6111111111111112,
+        "operational_recall": 0.7333333333333333
+      },
+      "rows": [
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-1-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-1-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-3-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-3-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-0",
+          "right_id": "eval-3-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-1-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-3-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-3-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-1",
+          "right_id": "eval-3-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-2",
+          "right_id": "eval-3-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-2",
+          "right_id": "eval-3-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-1-2",
+          "right_id": "eval-3-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-3-0",
+          "right_id": "eval-3-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-3-0",
+          "right_id": "eval-3-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "train",
+          "left_id": "eval-3-1",
+          "right_id": "eval-3-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-2-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-2-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-4-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-4-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-0",
+          "right_id": "eval-4-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-2-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-4-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-4-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-1",
+          "right_id": "eval-4-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-2",
+          "right_id": "eval-4-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-2",
+          "right_id": "eval-4-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-2-2",
+          "right_id": "eval-4-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-4-0",
+          "right_id": "eval-4-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-4-0",
+          "right_id": "eval-4-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "validation",
+          "left_id": "eval-4-1",
+          "right_id": "eval-4-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-0-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-0-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-5-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-5-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-0",
+          "right_id": "eval-5-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-0-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-5-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-5-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-1",
+          "right_id": "eval-5-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-2",
+          "right_id": "eval-5-0",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-2",
+          "right_id": "eval-5-1",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-0-2",
+          "right_id": "eval-5-2",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-5-0",
+          "right_id": "eval-5-1",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                3,
+                3
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-5-0",
+          "right_id": "eval-5-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                5,
+                5
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "eval-5-1",
+          "right_id": "eval-5-2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                3,
+                3
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                5,
+                5
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s2",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s3",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s4",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s1",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.5555555555555556,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s3",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s4",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "s6",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s2",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.5555555555555556,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "s4",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "s6",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                6,
+                6
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        },
+        {
+          "split": "test",
+          "left_id": "s3",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.5555555555555556,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                7,
+                7
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "s4",
+          "right_id": "s5",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s4",
+          "right_id": "s6",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s4",
+          "right_id": "changed_operator",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s5",
+          "right_id": "s6",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s5",
+          "right_id": "changed_operator",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Для этой конструкции требуется отдельная обработка областей видимости",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "s6",
+          "right_id": "changed_operator",
+          "derivation_relation": true,
+          "template_only": false,
+          "score": 0.5555555555555556,
+          "status": "ok",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [
+            {
+              "feature": [
+                "Assign(targets=[Name(id='@1', ctx=Store())], value=Constant(value=0))"
+              ],
+              "left_lines": [
+                4,
+                4
+              ],
+              "right_lines": [
+                4,
+                4
+              ]
+            },
+            {
+              "feature": [
+                "AugAssign(target=Name(id='@1', ctx=Store()), op=Add(), value=BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load())))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            },
+            {
+              "feature": [
+                "BinOp(left=Name(id='@2', ctx=Load()), op=Mult(), right=Name(id='@2', ctx=Load()))"
+              ],
+              "left_lines": [
+                6,
+                6
+              ],
+              "right_lines": [
+                7,
+                7
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": false
+        },
+        {
+          "split": "test",
+          "left_id": "short_a",
+          "right_id": "short_b",
+          "derivation_relation": false,
+          "template_only": true,
+          "score": null,
+          "status": "unsupported_ast",
+          "left_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "right_template": [
+            [
+              1,
+              1
+            ]
+          ],
+          "evidence": [],
+          "reason": "Поддерживается одна синхронная функция после исключения шаблона",
+          "review_required": null
+        },
+        {
+          "split": "test",
+          "left_id": "standard_a",
+          "right_id": "standard_b",
+          "derivation_relation": false,
+          "template_only": false,
+          "score": 1.0,
+          "status": "ok",
+          "left_template": [],
+          "right_template": [],
+          "evidence": [
+            {
+              "feature": [
+                "Compare(left=Name(id='@0', ctx=Load()), ops=[Gt()], comparators=[Constant(value=0)])"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "Constant(value=0)"
+              ],
+              "left_lines": [
+                2,
+                2
+              ],
+              "right_lines": [
+                2,
+                2
+              ]
+            },
+            {
+              "feature": [
+                "FunctionDef(name='@function', args=arguments(posonlyargs=[], args=[arg(arg='@0')], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[Return(value=Compare(left=Name(id='@0', ctx=Load()), ops=[Gt()], comparators=[Constant(value=0)]))], decorator_list=[], type_params=[])"
+              ],
+              "left_lines": [
+                1,
+                2
+              ],
+              "right_lines": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reason": null,
+          "review_required": true
+        }
+      ]
+    }
+  },
+  "documents": {
+    "s1": {
+      "assignment_id": "squares",
+      "family_id": "family-a",
+      "split": "test",
+      "parent_id": null
+    },
+    "s2": {
+      "assignment_id": "squares",
+      "family_id": "family-a",
+      "split": "test",
+      "parent_id": "s1"
+    },
+    "s3": {
+      "assignment_id": "squares",
+      "family_id": "family-a",
+      "split": "test",
+      "parent_id": "s1"
+    },
+    "s4": {
+      "assignment_id": "squares",
+      "family_id": "family-b",
+      "split": "test",
+      "parent_id": null
+    },
+    "s5": {
+      "assignment_id": "squares",
+      "family_id": "family-c",
+      "split": "test",
+      "parent_id": null
+    },
+    "s6": {
+      "assignment_id": "squares",
+      "family_id": "family-a",
+      "split": "test",
+      "parent_id": "s1"
+    },
+    "s7": {
+      "assignment_id": "other-task",
+      "family_id": "family-d",
+      "split": "unused",
+      "parent_id": null
+    },
+    "eval-0-0": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-0",
+      "split": "test",
+      "parent_id": null
+    },
+    "eval-0-1": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-0",
+      "split": "test",
+      "parent_id": null
+    },
+    "eval-0-2": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-0",
+      "split": "test",
+      "parent_id": null
+    },
+    "eval-1-0": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-1",
+      "split": "train",
+      "parent_id": null
+    },
+    "eval-1-1": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-1",
+      "split": "train",
+      "parent_id": null
+    },
+    "eval-1-2": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-1",
+      "split": "train",
+      "parent_id": null
+    },
+    "eval-2-0": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-2",
+      "split": "validation",
+      "parent_id": null
+    },
+    "eval-2-1": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-2",
+      "split": "validation",
+      "parent_id": null
+    },
+    "eval-2-2": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-2",
+      "split": "validation",
+      "parent_id": null
+    },
+    "eval-3-0": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-3",
+      "split": "train",
+      "parent_id": null
+    },
+    "eval-3-1": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-3",
+      "split": "train",
+      "parent_id": null
+    },
+    "eval-3-2": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-3",
+      "split": "train",
+      "parent_id": null
+    },
+    "eval-4-0": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-4",
+      "split": "validation",
+      "parent_id": null
+    },
+    "eval-4-1": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-4",
+      "split": "validation",
+      "parent_id": null
+    },
+    "eval-4-2": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-4",
+      "split": "validation",
+      "parent_id": null
+    },
+    "eval-5-0": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-5",
+      "split": "test",
+      "parent_id": null
+    },
+    "eval-5-1": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-5",
+      "split": "test",
+      "parent_id": null
+    },
+    "eval-5-2": {
+      "assignment_id": "squares",
+      "family_id": "eval-family-5",
+      "split": "test",
+      "parent_id": null
+    },
+    "short_a": {
+      "assignment_id": "template-example",
+      "family_id": "fixture-short_a",
+      "split": "test",
+      "parent_id": null
+    },
+    "short_b": {
+      "assignment_id": "template-example",
+      "family_id": "fixture-short_b",
+      "split": "test",
+      "parent_id": null
+    },
+    "standard_a": {
+      "assignment_id": "positive",
+      "family_id": "fixture-standard_a",
+      "split": "test",
+      "parent_id": null
+    },
+    "standard_b": {
+      "assignment_id": "positive",
+      "family_id": "fixture-standard_b",
+      "split": "test",
+      "parent_id": null
+    },
+    "changed_operator": {
+      "assignment_id": "squares",
+      "family_id": "family-a",
+      "split": "test",
+      "parent_id": "s1"
+    }
+  },
+  "template_demo": {
+    "template-v1": {
+      "report_version": "template-v1",
+      "config_hash": "0d0339a10a7b323ed072bed4e40a52a7ed34ac586a4736438b1736813f0de4dc",
+      "template": "",
+      "left_id": "short_a",
+      "threshold": 0.2,
+      "review_required": true,
+      "right_id": "short_b",
+      "score": 0.25,
+      "status": "ok",
+      "left_template": [],
+      "right_template": [],
+      "evidence": [
+        {
+          "feature": [
+            "1:from",
+            "1:typing",
+            "1:import"
+          ],
+          "left_lines": [
+            1,
+            1
+          ],
+          "right_lines": [
+            1,
+            1
+          ]
+        },
+        {
+          "feature": [
+            "1:typing",
+            "1:import",
+            "1:Iterable"
+          ],
+          "left_lines": [
+            1,
+            1
+          ],
+          "right_lines": [
+            1,
+            1
+          ]
+        }
+      ],
+      "reason": null
+    },
+    "template-v2": {
+      "report_version": "template-v2",
+      "config_hash": "2f430f05d5aaf8cd0e7d0b4b3663ec9917cb4924f89009f5851d10e537516fd3",
+      "template": "from typing import Iterable",
+      "left_id": "short_a",
+      "threshold": 0.2,
+      "review_required": false,
+      "right_id": "short_b",
+      "score": 0.0,
+      "status": "ok",
+      "left_template": [
+        [
+          1,
+          1
+        ]
+      ],
+      "right_template": [
+        [
+          1,
+          1
+        ]
+      ],
+      "evidence": [],
+      "reason": null
+    }
+  }
+}

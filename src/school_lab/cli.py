@@ -28,13 +28,13 @@ def main(argv: list[str] | None = None) -> int:
     similarity.add_argument("--query", required=True, help="Идентификатор исходной сдачи")
     similarity.add_argument("--top", type=int, default=5)
     similarity.add_argument("--method", choices=("token", "ast"), default="token")
-    similarity.add_argument("--lecture", action="store_true", help="Корпус в формате лекции с полем source")
+    similarity.add_argument("--corpus", action="store_true", help="Читать записи с исходным кодом в поле source")
     args = parser.parse_args(argv)
     app = build_application()
     total = ImportSummary()
     try:
         if args.command == "compare":
-            result = search(args.file, args.assignments, args.query, args.top, args.method, args.lecture)
+            result = search(args.file, args.assignments, args.query, args.top, args.method, args.corpus)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return int(bool(result["input_errors"]))
         assignments = load_assignments(args.assignments) if args.command == "analyze" else {}

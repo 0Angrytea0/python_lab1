@@ -31,7 +31,7 @@ class ParsingTests(unittest.TestCase):
         with self.assertRaises(FrozenInstanceError):
             value.ai_declaration.used = True
 
-    def test_lecture_invalid_cases(self):
+    def test_invalid_submission_cases(self):
         rows = (DATA / "invalid_submissions.jsonl").read_text(encoding="utf-8").splitlines()
         expected = [("schema_error", "schema_version"), ("unsupported_version", "schema_version"),
                     ("schema_error", "code"), ("schema_error", "submitted_at"),

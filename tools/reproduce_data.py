@@ -14,7 +14,7 @@ def assigned(cell: str, name: str) -> ast.expr:
 
 
 def main() -> None:
-    notebook = json.loads((ROOT / "materials/Лекция.ipynb").read_text(encoding="utf-8"))
+    notebook = json.loads((ROOT / "materials/examples.ipynb").read_text(encoding="utf-8"))
     def cell(index: int) -> str: return "".join(notebook["cells"][index]["source"])
     corpus_call = assigned(cell(4), "PUBLIC_SUBMISSIONS")
     submissions = json.loads(ast.literal_eval(corpus_call.args[0]))
@@ -37,7 +37,7 @@ def main() -> None:
     (data / "invalid_submissions.jsonl").write_text(jsonl(invalid), encoding="utf-8")
     (data / "assignments.json").write_text(json.dumps(assignments, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (data / "mixed.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("Восстановлены примеры ячеек 4, 33, 54 и 56. Ячейки не исполнялись.")
+    print("Подготовлены сдачи, ошибочные записи, смешанный импорт и описание задания.")
 
 
 if __name__ == "__main__":
