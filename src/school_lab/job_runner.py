@@ -1,0 +1,94 @@
+import asyncio
+import multiprocessing
+from dataclasses import asdict
+from multiprocessing.connection import Connection, wait
+from pathlib import Path
+
+from school_lab.application import Application
+from school_lab.assignments import load_assignments
+from school_lab.contracts import Analyzer
+from school_lab.errors import AnalysisFailure, SubmissionError
+from school_lab.jobs import JobExecutor, QueueFull
+from school_lab.models import AnalysisContext, AnalysisReport, Submission
+from school_lab.registry import AnalyzerRegistry
+from school_lab.services import analyze_checked
+from school_lab.sources import JSONLSource
+
+
+def _analyze(sender: Connection, analyzer: Analyzer, submission: Submission, context: AnalysisContext) -> None:
+    with sender:
+        try:
+            report = analyze_checked(analyzer, submission, context)
+            sender.send((True, report))
+        except Exception as exc:
+            sender.send((False, f"{type(exc).__name__}: {exc}"))
+
+
+def _receive(receiver: Connection, sentinel: int) -> tuple[bool, AnalysisReport | str]:
+    result = receiver.recv()
+    wait([sentinel])
+    return result
+
+
+class ProcessAnalyzer:
+    def __init__(self, registry: AnalyzerRegistry) -> None:
+        self.registry = registry
+        self.processes = multiprocessing.get_context("spawn")
+
+    async def __call__(self, submission: Submission, name: str, context: AnalysisContext) -> AnalysisReport:
+        analyzer = self.registry.create(name)
+        receiver, sender = self.processes.Pipe(duplex=False)
+        process = self.processes.Process(target=_analyze, args=(sender, analyzer, submission, context))
+        reader = None
+        try:
+            process.start()
+            sender.close()
+            reader = asyncio.create_task(asyncio.to_thread(_receive, receiver, process.sentinel))
+            ok, result = await asyncio.shield(reader)
+            if not ok:
+                raise AnalysisFailure(result)
+            return result
+        except EOFError as exc:
+            raise AnalysisFailure("Рабочий процесс завершился без отчёта") from exc
+        finally:
+            sender.close()
+            if process.pid is not None:
+                if process.is_alive():
+                    process.kill()
+                process.join()
+            if reader is not None:
+                await asyncio.gather(reader, return_exceptions=True)
+            receiver.close()
+            process.close()
+
+
+async def run_batch(app: Application, path: Path, assignment_path: Path, name: str,
+                    concurrency_limit: int, queue_limit: int, timeout: float) -> dict:
+    assignments = load_assignments(assignment_path)
+    jobs = []
+    errors = []
+    accepted = []
+    executor = JobExecutor(ProcessAnalyzer(app.registry), concurrency_limit, queue_limit, timeout)
+    async with executor:
+        with JSONLSource(path).open() as records:
+            for record in records:
+                try:
+                    if record.error is not None:
+                        raise record.error
+                    entry = app.submissions.accept(record.raw)
+                    if entry.status == "duplicate":
+                        continue
+                    submission = entry.submission
+                    accepted.append(submission.submission_id)
+                    if submission.assignment_id not in assignments:
+                        raise SubmissionError("unknown_assignment", "assignment_id", "Описание задания отсутствует")
+                    context = AnalysisContext(assignments[submission.assignment_id])
+                    job = executor.submit(submission, name, context)
+                    jobs.append(job.job_id)
+                except SubmissionError as exc:
+                    errors.append({"line_no": record.line_no, **exc.to_dict()})
+                except QueueFull as exc:
+                    errors.append({"line_no": record.line_no, "submission_id": submission.submission_id,
+                                   "code": "queue_full", "message": str(exc)})
+        await executor.wait()
+    return {"accepted": accepted, "jobs": [asdict(executor.get(key)) for key in jobs], "errors": errors}

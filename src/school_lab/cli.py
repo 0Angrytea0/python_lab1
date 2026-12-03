@@ -1,4 +1,6 @@
 import argparse
+import asyncio
+from datetime import datetime
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -6,6 +8,7 @@ from school_lab.application import build_application
 from school_lab.assignments import load_assignments
 from school_lab.plugins import load_plugins
 from school_lab.errors import AnalysisFailure, SubmissionError
+from school_lab.job_runner import run_batch
 from school_lab.importing import ImportSummary, import_source
 from school_lab.models import AnalysisContext
 from school_lab.sources import JSONLSource
@@ -29,10 +32,26 @@ def main(argv: list[str] | None = None) -> int:
     similarity.add_argument("--top", type=int, default=5)
     similarity.add_argument("--method", choices=("token", "ast"), default="token")
     similarity.add_argument("--corpus", action="store_true", help="Читать записи с исходным кодом в поле source")
+    batch = commands.add_parser("batch", help="Запустить пакет заданий анализа",
+                                description="Ошибки собираются по заданиям. Остальные задания продолжают работу.")
+    batch.add_argument("file", type=Path)
+    batch.add_argument("--assignments", type=Path, required=True)
+    batch.add_argument("--analyzer", default="length")
+    batch.add_argument("--concurrency-limit", type=int, default=3)
+    batch.add_argument("--queue-limit", type=int, default=20, help="Число мест для ожидающих заданий")
+    batch.add_argument("--timeout", type=float, default=10, help="Время выполнения одного задания в секундах")
     args = parser.parse_args(argv)
     app = build_application()
     total = ImportSummary()
     try:
+        if args.command == "batch":
+            try:
+                result = asyncio.run(run_batch(app, args.file, args.assignments, args.analyzer,
+                                               args.concurrency_limit, args.queue_limit, args.timeout))
+            except ValueError as exc:
+                batch.error(str(exc))
+            print(json.dumps(result, ensure_ascii=False, indent=2, default=datetime.isoformat))
+            return int(bool(result["errors"]) or any(job["status"] != "succeeded" for job in result["jobs"]))
         if args.command == "compare":
             result = search(args.file, args.assignments, args.query, args.top, args.method, args.corpus)
             print(json.dumps(result, ensure_ascii=False, indent=2))

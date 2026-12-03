@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from typing import Literal
+from school_lab.contracts import Analyzer
 from school_lab.errors import AnalysisFailure, SubmissionError
 from school_lab.models import AnalysisContext, AnalysisReport
 from school_lab.registry import AnalyzerRegistry
@@ -37,6 +38,19 @@ class SubmissionService:
         return Acceptance("accepted", value, digest)
 
 
+def analyze_checked(analyzer: Analyzer, value: Submission, context: AnalysisContext) -> AnalysisReport:
+    try:
+        report = analyzer.analyze(value, context)
+        validate_report(report, value, context)
+        if report.analyzer_id != analyzer.analyzer_id or report.analyzer_version != analyzer.analyzer_version:
+            raise AnalysisFailure("Отчёт не соответствует вызванному анализатору")
+    except AnalysisFailure:
+        raise
+    except Exception as exc:
+        raise AnalysisFailure(f"Ошибка анализатора {analyzer.analyzer_id}: {type(exc).__name__}") from exc
+    return report
+
+
 class AnalysisService:
     def __init__(self, repository: SubmissionRepository, registry: AnalyzerRegistry) -> None:
         self.repository = repository
@@ -50,13 +64,4 @@ class AnalysisService:
             raise AnalysisFailure("Контекст относится к другому заданию")
         analyzer = self.registry.create(analyzer_name)
 
-        try:
-            report = analyzer.analyze(value, context)
-            validate_report(report, value, context)
-            if report.analyzer_id != analyzer.analyzer_id or report.analyzer_version != analyzer.analyzer_version:
-                raise AnalysisFailure("Отчёт не соответствует вызванному анализатору")
-        except AnalysisFailure:
-            raise
-        except Exception as exc:
-            raise AnalysisFailure(f"Ошибка анализатора {analyzer_name}: {type(exc).__name__}") from exc
-        return report
+        return analyze_checked(analyzer, value, context)

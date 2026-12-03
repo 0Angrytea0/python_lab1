@@ -1,0 +1,124 @@
+{
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "workers": 3,
+  "delay_seconds": 0.025,
+  "cpu_passes": 300,
+  "submission_ids": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "eval-0-0",
+    "eval-0-1",
+    "eval-0-2",
+    "eval-1-0",
+    "eval-1-1",
+    "eval-1-2",
+    "eval-2-0",
+    "eval-2-1",
+    "eval-2-2",
+    "eval-3-0",
+    "eval-3-1",
+    "eval-3-2",
+    "eval-4-0"
+  ],
+  "includes_pool_startup": true,
+  "runs": [
+    {
+      "workload": "delayed",
+      "mode": "sequential",
+      "measurements": [
+        {
+          "wall_seconds": 0.5280887000262737,
+          "completed_per_second": 37.87242559631545,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.5300066000781953,
+          "completed_per_second": 37.73537913876784,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.5270960999187082,
+          "completed_per_second": 37.94374498897737,
+          "errors": 0
+        }
+      ],
+      "median_seconds": 0.5280887000262737,
+      "median_per_second": 37.87242559631545
+    },
+    {
+      "workload": "delayed",
+      "mode": "ThreadPoolExecutor",
+      "measurements": [
+        {
+          "wall_seconds": 0.18813799996860325,
+          "completed_per_second": 106.30494638689488,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.1932336000027135,
+          "completed_per_second": 103.50166844544194,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.18712509993929416,
+          "completed_per_second": 106.88037043928507,
+          "errors": 0
+        }
+      ],
+      "median_seconds": 0.18813799996860325,
+      "median_per_second": 106.30494638689488
+    },
+    {
+      "workload": "cpu",
+      "mode": "sequential",
+      "measurements": [
+        {
+          "wall_seconds": 0.9242460000095889,
+          "completed_per_second": 21.639260542964216,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.6522004000144079,
+          "completed_per_second": 30.66542124101453,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.6497934999642894,
+          "completed_per_second": 30.77900902532749,
+          "errors": 0
+        }
+      ],
+      "median_seconds": 0.6522004000144079,
+      "median_per_second": 30.66542124101453
+    },
+    {
+      "workload": "cpu",
+      "mode": "ProcessPoolExecutor",
+      "measurements": [
+        {
+          "wall_seconds": 0.6251379000023007,
+          "completed_per_second": 31.992941077362918,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.5628025999758393,
+          "completed_per_second": 35.53643853254869,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.5490426999749616,
+          "completed_per_second": 36.42703928294115,
+          "errors": 0
+        }
+      ],
+      "median_seconds": 0.5628025999758393,
+      "median_per_second": 35.53643853254869
+    }
+  ]
+}
