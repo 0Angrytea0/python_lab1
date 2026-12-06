@@ -1,5 +1,6 @@
 import asyncio
 import multiprocessing
+from contextlib import nullcontext
 from dataclasses import asdict
 from multiprocessing.connection import Connection, wait
 from pathlib import Path
@@ -12,6 +13,7 @@ from school_lab.jobs import JobExecutor, QueueFull
 from school_lab.models import AnalysisContext, AnalysisReport, Submission
 from school_lab.registry import AnalyzerRegistry
 from school_lab.services import analyze_checked
+from school_lab.sqlite_history import SQLiteHistory
 from school_lab.sources import JSONLSource
 
 
@@ -63,21 +65,24 @@ class ProcessAnalyzer:
 
 
 async def run_batch(app: Application, path: Path, assignment_path: Path, name: str,
-                    concurrency_limit: int, queue_limit: int, timeout: float) -> dict:
+                    concurrency_limit: int, queue_limit: int, timeout: float, history: SQLiteHistory | None = None) -> dict:
     assignments = load_assignments(assignment_path)
     jobs = []
     errors = []
     accepted = []
-    executor = JobExecutor(ProcessAnalyzer(app.registry), concurrency_limit, queue_limit, timeout)
+    seen: set[str] = set()
+    executor = JobExecutor(ProcessAnalyzer(app.registry), concurrency_limit, queue_limit, timeout, history)
     async with executor:
         with JSONLSource(path).open() as records:
             for record in records:
                 try:
                     if record.error is not None:
                         raise record.error
-                    entry = app.submissions.accept(record.raw)
-                    if entry.status == "duplicate":
+                    with history.transaction() if history is not None else nullcontext():
+                        entry = app.submissions.accept(record.raw)
+                    if entry.submission_id in seen:
                         continue
+                    seen.add(entry.submission_id)
                     submission = entry.submission
                     accepted.append(submission.submission_id)
                     if submission.assignment_id not in assignments:

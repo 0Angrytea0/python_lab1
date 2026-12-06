@@ -5,3 +5,6 @@ __pycache__/
 build/
 dist/
 repository.bundle
+/school_lab.sqlite3
+/school_lab.sqlite3.*
+/school_lab.sqlite3-*

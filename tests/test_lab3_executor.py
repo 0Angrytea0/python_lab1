@@ -5,6 +5,7 @@ import subprocess
 import sys
 import threading
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from school_lab.analyzers import LengthAnalyzer
@@ -42,7 +43,7 @@ class ControlledAnalyzer:
                 raise TimeoutError("Источник недоступен")
             if name == "delayed":
                 await self.release.wait()
-            return LengthAnalyzer().analyze(submission, ctx)
+            return replace(LengthAnalyzer().analyze(submission, ctx), analyzer_id=name)
         finally:
             self.active -= 1
 

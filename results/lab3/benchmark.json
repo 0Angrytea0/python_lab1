@@ -33,92 +33,92 @@
       "mode": "sequential",
       "measurements": [
         {
-          "wall_seconds": 0.5280887000262737,
-          "completed_per_second": 37.87242559631545,
+          "wall_seconds": 0.5293414999905508,
+          "completed_per_second": 37.78279239462052,
           "errors": 0
         },
         {
-          "wall_seconds": 0.5300066000781953,
-          "completed_per_second": 37.73537913876784,
+          "wall_seconds": 0.5342774000018835,
+          "completed_per_second": 37.43373760508959,
           "errors": 0
         },
         {
-          "wall_seconds": 0.5270960999187082,
-          "completed_per_second": 37.94374498897737,
+          "wall_seconds": 0.5273926999943797,
+          "completed_per_second": 37.92240582816777,
           "errors": 0
         }
       ],
-      "median_seconds": 0.5280887000262737,
-      "median_per_second": 37.87242559631545
+      "median_seconds": 0.5293414999905508,
+      "median_per_second": 37.78279239462052
     },
     {
       "workload": "delayed",
       "mode": "ThreadPoolExecutor",
       "measurements": [
         {
-          "wall_seconds": 0.18813799996860325,
-          "completed_per_second": 106.30494638689488,
+          "wall_seconds": 0.18796460001613013,
+          "completed_per_second": 106.40301417545487,
           "errors": 0
         },
         {
-          "wall_seconds": 0.1932336000027135,
-          "completed_per_second": 103.50166844544194,
+          "wall_seconds": 0.1886612999951467,
+          "completed_per_second": 106.010082621685,
           "errors": 0
         },
         {
-          "wall_seconds": 0.18712509993929416,
-          "completed_per_second": 106.88037043928507,
+          "wall_seconds": 0.1874764999956824,
+          "completed_per_second": 106.68003723378985,
           "errors": 0
         }
       ],
-      "median_seconds": 0.18813799996860325,
-      "median_per_second": 106.30494638689488
+      "median_seconds": 0.18796460001613013,
+      "median_per_second": 106.40301417545487
     },
     {
       "workload": "cpu",
       "mode": "sequential",
       "measurements": [
         {
-          "wall_seconds": 0.9242460000095889,
-          "completed_per_second": 21.639260542964216,
+          "wall_seconds": 2.535644299990963,
+          "completed_per_second": 7.887541639839341,
           "errors": 0
         },
         {
-          "wall_seconds": 0.6522004000144079,
-          "completed_per_second": 30.66542124101453,
+          "wall_seconds": 0.6436204999918118,
+          "completed_per_second": 31.074212210851645,
           "errors": 0
         },
         {
-          "wall_seconds": 0.6497934999642894,
-          "completed_per_second": 30.77900902532749,
+          "wall_seconds": 0.6282262000022456,
+          "completed_per_second": 31.835666834539072,
           "errors": 0
         }
       ],
-      "median_seconds": 0.6522004000144079,
-      "median_per_second": 30.66542124101453
+      "median_seconds": 0.6436204999918118,
+      "median_per_second": 31.074212210851645
     },
     {
       "workload": "cpu",
       "mode": "ProcessPoolExecutor",
       "measurements": [
         {
-          "wall_seconds": 0.6251379000023007,
-          "completed_per_second": 31.992941077362918,
+          "wall_seconds": 0.5785009000101127,
+          "completed_per_second": 34.572115617539026,
           "errors": 0
         },
         {
-          "wall_seconds": 0.5628025999758393,
-          "completed_per_second": 35.53643853254869,
+          "wall_seconds": 0.5629705999745056,
+          "completed_per_second": 35.525833855099556,
           "errors": 0
         },
         {
-          "wall_seconds": 0.5490426999749616,
-          "completed_per_second": 36.42703928294115,
+          "wall_seconds": 0.5454490999982227,
+          "completed_per_second": 36.667032725996194,
           "errors": 0
         }
       ],
-      "median_seconds": 0.5628025999758393,
-      "median_per_second": 35.53643853254869
+      "median_seconds": 0.5629705999745056,
+      "median_per_second": 35.525833855099556
     }
   ]
 }

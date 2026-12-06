@@ -1,0 +1,123 @@
+{
+  "submitted": 12,
+  "job": {
+    "job_id": "37d0dad1-1f8a-47f6-bb1b-18180bba8d4a",
+    "submission_id": "sub-001",
+    "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+    "analyzer_id": "length",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "attempt_no": 1,
+    "created_at": "2026-12-06T15:15:37.555284+00:00",
+    "status": "succeeded",
+    "started_at": "2026-12-06T15:15:37.559956+00:00",
+    "finished_at": "2026-12-06T15:15:37.815566+00:00",
+    "error": null
+  },
+  "same_job_on_replay": true,
+  "changed_request": {
+    "code": "conflict",
+    "field": "idempotency_key",
+    "message": "Ключ уже связан с другими параметрами анализа"
+  },
+  "status_from_new_process": {
+    "job_id": "37d0dad1-1f8a-47f6-bb1b-18180bba8d4a",
+    "submission_id": "sub-001",
+    "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+    "analyzer_id": "length",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "attempt_no": 1,
+    "created_at": "2026-12-06T15:15:37.555284+00:00",
+    "status": "succeeded",
+    "started_at": "2026-12-06T15:15:37.559956+00:00",
+    "finished_at": "2026-12-06T15:15:37.815566+00:00",
+    "error": null
+  },
+  "report_from_new_process": {
+    "report_id": "c40d3fbb-d125-4959-b9cf-58fa3d83f2d2",
+    "submission_id": "sub-001",
+    "submission_hash": "7608f657e205978dccc55617a6dacfb06295412a294506646f7608e45e720ec0",
+    "analyzer_id": "length",
+    "analyzer_version": "1.0",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "findings": [
+      {
+        "kind": "rubric_feedback",
+        "score": null,
+        "evidence": [
+          {
+            "submission_id": "sub-001",
+            "field": "text",
+            "start_line": 1,
+            "end_line": 1
+          },
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 1,
+            "end_line": 1
+          },
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 3,
+            "end_line": 3
+          },
+          {
+            "submission_id": "sub-001",
+            "field": "code",
+            "start_line": 4,
+            "end_line": 4
+          }
+        ],
+        "explanation": "Непустые строки: text=1, code=3. Длина не оценивает корректность решения."
+      }
+    ],
+    "created_at": "2026-12-06T15:15:37.800893+00:00",
+    "review_required": false
+  },
+  "cancel": {
+    "job_id": "4b51764d-5c1e-4598-a4d7-dbac6ce0d465",
+    "statuses": [
+      "pending",
+      "running",
+      "cancelled"
+    ],
+    "report_response": {
+      "code": "no_report",
+      "field": "job_id",
+      "message": "Отчёт отсутствует. Статус cancelled"
+    }
+  },
+  "rollback": {
+    "error": "write failure",
+    "previous_status": "running",
+    "status_after_rollback": "running",
+    "report_present": false
+  },
+  "failed_attempt": {
+    "job_id": "6fc17e2c-2b2f-482a-9318-a5bb22a55f7e",
+    "submission_id": "sub-003",
+    "submission_hash": "ec9f909a199691e2d2ac5d10600cfcbf04474c2393e959103a9902ca6a7659da",
+    "analyzer_id": "length",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "attempt_no": 1,
+    "created_at": "2026-12-06T15:15:39.415149+00:00",
+    "status": "failed",
+    "started_at": "2026-12-06T15:15:39.419430+00:00",
+    "finished_at": "2026-12-06T15:15:39.428126+00:00",
+    "error": "IntegrityError: write failure"
+  },
+  "new_attempt": {
+    "job_id": "8f9707e8-427c-4e33-a828-45ad74297e5b",
+    "submission_id": "sub-003",
+    "submission_hash": "ec9f909a199691e2d2ac5d10600cfcbf04474c2393e959103a9902ca6a7659da",
+    "analyzer_id": "length",
+    "config_hash": "8346c986098efb5a110f2d97727f146cb5191bde060f82351f7284a36314a224",
+    "attempt_no": 2,
+    "created_at": "2026-12-06T15:15:39.433359+00:00",
+    "status": "succeeded",
+    "started_at": "2026-12-06T15:15:39.437528+00:00",
+    "finished_at": "2026-12-06T15:15:39.445034+00:00",
+    "error": null
+  }
+}

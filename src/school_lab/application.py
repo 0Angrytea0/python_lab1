@@ -1,20 +1,21 @@
 from dataclasses import dataclass
 from school_lab.analyzers import LengthAnalyzer, MissingExplanationAnalyzer, TemplateAnalyzer
 from school_lab.registry import AnalyzerRegistry
-from school_lab.repositories import InMemorySubmissionRepository
+from school_lab.repositories import InMemorySubmissionRepository, SubmissionRepository
 from school_lab.services import AnalysisService, SubmissionService
 
 
 @dataclass(frozen=True, slots=True)
 class Application:
-    repository: InMemorySubmissionRepository
+    repository: SubmissionRepository
     registry: AnalyzerRegistry
     submissions: SubmissionService
     analysis: AnalysisService
 
 
-def build_application() -> Application:
-    repository = InMemorySubmissionRepository()
+def build_application(repository: SubmissionRepository | None = None) -> Application:
+    if repository is None:
+        repository = InMemorySubmissionRepository()
     registry = AnalyzerRegistry()
     registry.register("length", LengthAnalyzer)
     registry.register("template", TemplateAnalyzer)

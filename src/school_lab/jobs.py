@@ -2,31 +2,16 @@ import asyncio
 import math
 from collections import OrderedDict
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from datetime import datetime, timezone
-from typing import Literal
 from uuid import uuid4
 
+from school_lab.errors import SubmissionError
+from school_lab.job_history import AnalysisJob, JobHistory, JobStatus, MemoryHistory, check_key
 from school_lab.hashing import stable_hash, submission_hash
 from school_lab.models import AnalysisContext, AnalysisReport, Submission
 
-type JobStatus = Literal["pending", "running", "succeeded", "failed", "cancelled", "timed_out"]
 type RunAnalysis = Callable[[Submission, str, AnalysisContext], Awaitable[AnalysisReport]]
-
-
-@dataclass(frozen=True, slots=True)
-class AnalysisJob:
-    job_id: str
-    submission_id: str
-    submission_hash: str
-    analyzer_id: str
-    config_hash: str
-    attempt_no: int
-    created_at: datetime
-    status: JobStatus = "pending"
-    started_at: datetime | None = None
-    finished_at: datetime | None = None
-    error: str | None = None
 
 
 class QueueFull(Exception):
@@ -34,7 +19,8 @@ class QueueFull(Exception):
 
 
 class JobExecutor:
-    def __init__(self, analyze: RunAnalysis, concurrency_limit: int, queue_limit: int, timeout: float) -> None:
+    def __init__(self, analyze: RunAnalysis, concurrency_limit: int, queue_limit: int, timeout: float,
+                 history: JobHistory | None = None) -> None:
         if type(concurrency_limit) is not int or type(queue_limit) is not int or concurrency_limit < 1 or queue_limit < 0:
             raise ValueError("Лимит исполнителей должен быть положительным, размер очереди — неотрицательным")
         if not math.isfinite(timeout) or timeout <= 0:
@@ -43,8 +29,8 @@ class JobExecutor:
         self.limit = concurrency_limit
         self.queue_limit = queue_limit
         self.timeout = timeout
-        self._jobs: dict[str, AnalysisJob] = {}
-        self._reports: dict[str, AnalysisReport] = {}
+        self.history = history if history is not None else MemoryHistory()
+        self._storage_error: Exception | None = None
         self._waiting: OrderedDict[str, tuple[Submission, AnalysisContext]] = OrderedDict()
         self._active: dict[str, asyncio.Task] = {}
         self._idle = asyncio.Event()
@@ -63,14 +49,24 @@ class JobExecutor:
             self.cancel(key)
         await self.wait()
 
-    def submit(self, submission: Submission, analyzer_id: str, context: AnalysisContext) -> AnalysisJob:
+    def submit(self, submission: Submission, analyzer_id: str, context: AnalysisContext,
+               idempotency_key: str | None = None) -> AnalysisJob:
         if not self._open:
             raise RuntimeError("Исполнитель закрыт")
-        if len(self._active) >= self.limit and len(self._waiting) >= self.queue_limit:
-            raise QueueFull("Очередь анализа заполнена")
         job = AnalysisJob(str(uuid4()), submission.submission_id, submission_hash(submission),
                           analyzer_id, stable_hash(context.config_payload()), 1, datetime.now(timezone.utc))
-        self._jobs[job.job_id] = job
+        if idempotency_key is not None:
+            if not idempotency_key.strip():
+                raise SubmissionError("invalid_key", "idempotency_key", "Требуется непустой ключ запуска")
+            previous = self.history.lookup(idempotency_key)
+            if previous is not None:
+                check_key(previous, job)
+                return previous
+        if len(self._active) >= self.limit and len(self._waiting) >= self.queue_limit:
+            raise QueueFull("Очередь анализа заполнена")
+        job, created = self.history.reserve(job, submission, idempotency_key)
+        if not created:
+            return job
         self._waiting[job.job_id] = (submission, context)
         self._idle.clear()
         self._dispatch()
@@ -81,15 +77,17 @@ class JobExecutor:
             key, (submission, context) = self._waiting.popitem(last=False)
             self._active[key] = asyncio.create_task(self._run(key, submission, context))
 
-    def _finish(self, key: str, status: JobStatus, error: str | None = None) -> None:
-        self._jobs[key] = replace(self._jobs[key], status=status, error=error, finished_at=datetime.now(timezone.utc))
+    def _finish(self, key: str, status: JobStatus, error: str | None = None,
+                report: AnalysisReport | None = None) -> None:
+        job = replace(self.get(key), status=status, error=error, finished_at=datetime.now(timezone.utc))
+        self.history.update(job, report)
 
     async def _run(self, key: str, submission: Submission, context: AnalysisContext) -> None:
         try:
-            job = self._jobs[key]
+            job = self.get(key)
             if job.status == "cancelled":
                 return
-            self._jobs[key] = replace(job, status="running", started_at=datetime.now(timezone.utc))
+            self.history.update(replace(job, status="running", started_at=datetime.now(timezone.utc)))
             deadline = asyncio.timeout(self.timeout)
             try:
                 async with deadline:
@@ -99,13 +97,15 @@ class JobExecutor:
                     raise
                 self._finish(key, "timed_out", "Истекло время выполнения")
             else:
-                self._reports[key] = report
-                self._finish(key, "succeeded")
+                self._finish(key, "succeeded", report=report)
         except asyncio.CancelledError:
             self._finish(key, "cancelled")
             raise
         except Exception as exc:
-            self._finish(key, "failed", f"{type(exc).__name__}: {exc}")
+            try:
+                self._finish(key, "failed", f"{type(exc).__name__}: {exc}")
+            except Exception as storage_error:
+                self._storage_error = storage_error
         finally:
             del self._active[key]
             self._dispatch()
@@ -113,7 +113,9 @@ class JobExecutor:
                 self._idle.set()
 
     def cancel(self, key: str) -> bool:
-        job = self._jobs[key]
+        job = self.get(key)
+        if key not in self._waiting and key not in self._active:
+            return False
         if job.status == "pending":
             self._waiting.pop(key, None)
             self._finish(key, "cancelled")
@@ -123,10 +125,12 @@ class JobExecutor:
         return False
 
     def get(self, key: str) -> AnalysisJob:
-        return self._jobs[key]
+        return self.history.job(key)
 
     def report(self, key: str) -> AnalysisReport | None:
-        return self._reports.get(key)
+        return self.history.report(key)
 
     async def wait(self) -> None:
         await self._idle.wait()
+        if self._storage_error is not None:
+            raise self._storage_error

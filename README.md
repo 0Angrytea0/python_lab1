@@ -2,6 +2,29 @@
 
 В [первой лабораторной](REPORT.md) реализован приём сдач. Во [второй лабораторной](REPORT_LAB2.md) для принятой работы подбираются похожие решения других студентов. В отчёте приведены разбор совпавших строк, сравнение токенов с AST и результаты измерений.
 
+## ЛР 3. Очередь анализа и SQLite
+
+Команды выполняются из корня проекта в PowerShell с Python 3.12 или новее. Для сохранения истории используется файл `school_lab.sqlite3` в текущей папке. Каждая команда открывает базу заново.
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+python -m school_lab submit data/submissions.jsonl
+$job = python -m school_lab analyze --submission-id sub-001 --assignments data/assignments.json --analyzer length --key first-length | ConvertFrom-Json
+python -m school_lab status $job.job_id
+python -m school_lab report $job.job_id
+```
+
+Другой файл базы указывается параметром `--db` при каждом вызове. Повтор с тем же ключом и теми же параметрами возвращает сохранённое задание. Для новой попытки после ошибки нужен новый ключ. Пакетный запуск с сохранением результатов выполняется так:
+
+```powershell
+python -m school_lab batch data/submissions.jsonl --assignments data/assignments.json --concurrency-limit 3 --queue-limit 20 --timeout 10 --db school_lab.sqlite3
+python -m unittest discover -s tests -p "test_lab3*.py" -v
+python tools/defense_lab3.py
+python tools/benchmark_lab3.py
+```
+
+В [отчёте ЛР 3](REPORT_LAB3.md) приведены результаты отмены, записи с откатом, чтения из нового процесса и замеров на 20 заданиях.
+
 ## Запуск ЛР 2
 
 Из корня проекта в PowerShell с Python 3.12:
