@@ -8,7 +8,7 @@ from pathlib import Path
 from school_lab.application import Application
 from school_lab.assignments import load_assignments
 from school_lab.contracts import Analyzer
-from school_lab.errors import AnalysisFailure, SubmissionError
+from school_lab.errors import AnalysisFailure, SubmissionError, TransientAnalysisFailure
 from school_lab.jobs import JobExecutor, QueueFull
 from school_lab.models import AnalysisContext, AnalysisReport, Submission
 from school_lab.registry import AnalyzerRegistry
@@ -21,12 +21,14 @@ def _analyze(sender: Connection, analyzer: Analyzer, submission: Submission, con
     with sender:
         try:
             report = analyze_checked(analyzer, submission, context)
-            sender.send((True, report))
+            sender.send(("ok", report))
+        except TransientAnalysisFailure:
+            sender.send(("transient", "Зависимость анализатора временно недоступна"))
         except Exception as exc:
-            sender.send((False, f"{type(exc).__name__}: {exc}"))
+            sender.send(("permanent", f"{type(exc).__name__}: {exc}"))
 
 
-def _receive(receiver: Connection, sentinel: int) -> tuple[bool, AnalysisReport | str]:
+def _receive(receiver: Connection, sentinel: int) -> tuple[str, AnalysisReport | str]:
     result = receiver.recv()
     wait([sentinel])
     return result
@@ -46,8 +48,10 @@ class ProcessAnalyzer:
             process.start()
             sender.close()
             reader = asyncio.create_task(asyncio.to_thread(_receive, receiver, process.sentinel))
-            ok, result = await asyncio.shield(reader)
-            if not ok:
+            status, result = await asyncio.shield(reader)
+            if status == "transient":
+                raise TransientAnalysisFailure(result)
+            if status != "ok":
                 raise AnalysisFailure(result)
             return result
         except EOFError as exc:
@@ -65,13 +69,14 @@ class ProcessAnalyzer:
 
 
 async def run_batch(app: Application, path: Path, assignment_path: Path, name: str,
-                    concurrency_limit: int, queue_limit: int, timeout: float, history: SQLiteHistory | None = None) -> dict:
+                    concurrency_limit: int, queue_limit: int, timeout: float, history: SQLiteHistory | None = None,
+                    max_attempts: int = 3) -> dict:
     assignments = load_assignments(assignment_path)
     jobs = []
     errors = []
     accepted = []
     seen: set[str] = set()
-    executor = JobExecutor(ProcessAnalyzer(app.registry), concurrency_limit, queue_limit, timeout, history)
+    executor = JobExecutor(ProcessAnalyzer(app.registry), concurrency_limit, queue_limit, timeout, history, max_attempts=max_attempts)
     async with executor:
         with JSONLSource(path).open() as records:
             for record in records:

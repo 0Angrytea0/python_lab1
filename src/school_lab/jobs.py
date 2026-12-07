@@ -6,6 +6,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from school_lab.retry import RetryPolicy
 from school_lab.errors import SubmissionError
 from school_lab.job_history import AnalysisJob, JobHistory, JobStatus, MemoryHistory, check_key
 from school_lab.hashing import stable_hash, submission_hash
@@ -20,11 +21,12 @@ class QueueFull(Exception):
 
 class JobExecutor:
     def __init__(self, analyze: RunAnalysis, concurrency_limit: int, queue_limit: int, timeout: float,
-                 history: JobHistory | None = None) -> None:
+                 history: JobHistory | None = None, *, max_attempts: int = 3) -> None:
         if type(concurrency_limit) is not int or type(queue_limit) is not int or concurrency_limit < 1 or queue_limit < 0:
             raise ValueError("Лимит исполнителей должен быть положительным, размер очереди — неотрицательным")
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("Время выполнения должно быть положительным и конечным")
+        self.retry = RetryPolicy(max_attempts)
         self.analyze = analyze
         self.limit = concurrency_limit
         self.queue_limit = queue_limit
@@ -91,7 +93,7 @@ class JobExecutor:
             deadline = asyncio.timeout(self.timeout)
             try:
                 async with deadline:
-                    report = await self.analyze(submission, job.analyzer_id, context)
+                    report = await self.retry.run(lambda: self.analyze(submission, job.analyzer_id, context))
             except TimeoutError:
                 if not deadline.expired():
                     raise

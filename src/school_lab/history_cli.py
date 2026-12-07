@@ -27,6 +27,7 @@ def add_history_arguments(commands, analyzer: ArgumentParser, batch: ArgumentPar
         command.add_argument("--db", type=Path, help="Файл базы данных")
     analyzer.add_argument("--submission-id", help="Идентификатор сохранённой сдачи")
     analyzer.add_argument("--key", help="Ключ запроса анализа")
+    analyzer.add_argument("--max-attempts", type=int, help="Предел вызовов анализатора на задание (по умолчанию 3)")
     analyzer.add_argument("--timeout", type=float, default=10)
 
 
@@ -78,9 +79,10 @@ async def persistent_command(args: Namespace) -> tuple[dict, int]:
                 raise SubmissionError("busy", "db", "В этой базе уже работает исполнитель")
             if args.command == "batch":
                 result = await run_batch(app, args.file, args.assignments, args.analyzer, args.concurrency_limit,
-                                         args.queue_limit, args.timeout, store)
+                                         args.queue_limit, args.timeout, store, args.max_attempts)
                 return result, int(bool(result["errors"]) or any(j["status"] != "succeeded" for j in result["jobs"]))
-            async with JobExecutor(ProcessAnalyzer(app.registry), 1, 0, args.timeout, store) as executor:
+            limit = args.max_attempts if args.max_attempts is not None else 3
+            async with JobExecutor(ProcessAnalyzer(app.registry), 1, 0, args.timeout, store, max_attempts=limit) as executor:
                 job = executor.submit(submission, names[0], ctx, args.key)
                 await executor.wait()
             job = store.job(job.job_id)

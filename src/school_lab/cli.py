@@ -42,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     batch.add_argument("--concurrency-limit", type=int, default=3)
     batch.add_argument("--queue-limit", type=int, default=20, help="Число мест для ожидающих заданий")
     batch.add_argument("--timeout", type=float, default=10, help="Время выполнения одного задания в секундах")
+    batch.add_argument("--max-attempts", type=int, default=3, help="Предел вызовов анализатора на задание")
     add_history_arguments(commands, analyzer, batch)
     args = parser.parse_args(argv)
     app = build_application()
@@ -50,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
         durable = args.command in {"submit", "status", "report"} or getattr(args, "db", None) is not None
         if args.command == "analyze":
             durable = durable or args.key is not None or args.submission_id is not None
+            if not durable and args.max_attempts is not None:
+                analyzer.error("--max-attempts применяется при запуске задания с --submission-id и --key")
             if not durable and args.file is None:
                 analyzer.error("Требуется файл сдач или --submission-id с ключом запуска")
         if durable:
@@ -62,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "batch":
             try:
                 result = asyncio.run(run_batch(app, args.file, args.assignments, args.analyzer,
-                                               args.concurrency_limit, args.queue_limit, args.timeout))
+                                               args.concurrency_limit, args.queue_limit, args.timeout, max_attempts=args.max_attempts))
             except ValueError as exc:
                 batch.error(str(exc))
             print(json.dumps(result, ensure_ascii=False, indent=2, default=datetime.isoformat))

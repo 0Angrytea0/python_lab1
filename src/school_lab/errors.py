@@ -11,3 +11,7 @@ class SubmissionError(Exception):
 
 class AnalysisFailure(Exception):
     pass
+
+
+class TransientAnalysisFailure(AnalysisFailure):
+    pass
