@@ -49,6 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     total = ImportSummary()
     try:
         durable = args.command in {"submit", "status", "report"} or getattr(args, "db", None) is not None
+        if args.command == "batch" and args.resume_key is not None:
+            durable = True
         if args.command == "analyze":
             durable = durable or args.key is not None or args.submission_id is not None
             if not durable and args.max_attempts is not None:

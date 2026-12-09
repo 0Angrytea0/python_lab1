@@ -6,8 +6,9 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from school_lab.attempts import version_observer
 from school_lab.retry import RetryPolicy
-from school_lab.errors import SubmissionError
+from school_lab.errors import SubmissionError, TransientAnalysisFailure
 from school_lab.job_history import AnalysisJob, JobHistory, JobStatus, MemoryHistory, check_key
 from school_lab.hashing import stable_hash, submission_hash
 from school_lab.models import AnalysisContext, AnalysisReport, Submission
@@ -33,7 +34,7 @@ class JobExecutor:
         self.timeout = timeout
         self.history = history if history is not None else MemoryHistory()
         self._storage_error: Exception | None = None
-        self._waiting: OrderedDict[str, tuple[Submission, AnalysisContext]] = OrderedDict()
+        self._waiting: OrderedDict[str, tuple[Submission, AnalysisContext, RetryPolicy]] = OrderedDict()
         self._active: dict[str, asyncio.Task] = {}
         self._idle = asyncio.Event()
         self._idle.set()
@@ -52,7 +53,7 @@ class JobExecutor:
         await self.wait()
 
     def submit(self, submission: Submission, analyzer_id: str, context: AnalysisContext,
-               idempotency_key: str | None = None) -> AnalysisJob:
+               idempotency_key: str | None = None, *, attempts_used: int = 0) -> AnalysisJob:
         if not self._open:
             raise RuntimeError("Исполнитель закрыт")
         job = AnalysisJob(str(uuid4()), submission.submission_id, submission_hash(submission),
@@ -66,25 +67,42 @@ class JobExecutor:
                 return previous
         if len(self._active) >= self.limit and len(self._waiting) >= self.queue_limit:
             raise QueueFull("Очередь анализа заполнена")
+        retry = RetryPolicy(self.retry.max_attempts - attempts_used)
         job, created = self.history.reserve(job, submission, idempotency_key)
         if not created:
             return job
-        self._waiting[job.job_id] = (submission, context)
+        self._waiting[job.job_id] = (submission, context, retry)
         self._idle.clear()
         self._dispatch()
         return job
 
     def _dispatch(self) -> None:
         while self._open and self._waiting and len(self._active) < self.limit:
-            key, (submission, context) = self._waiting.popitem(last=False)
-            self._active[key] = asyncio.create_task(self._run(key, submission, context))
+            key, (submission, context, retry) = self._waiting.popitem(last=False)
+            self._active[key] = asyncio.create_task(self._run(key, submission, context, retry))
 
     def _finish(self, key: str, status: JobStatus, error: str | None = None,
                 report: AnalysisReport | None = None) -> None:
         job = replace(self.get(key), status=status, error=error, finished_at=datetime.now(timezone.utc))
         self.history.update(job, report)
 
-    async def _run(self, key: str, submission: Submission, context: AnalysisContext) -> None:
+    async def _attempt(self, job: AnalysisJob, submission: Submission, context: AnalysisContext) -> AnalysisReport:
+        journal = self.history.attempts
+        if journal is None:
+            return await self.analyze(submission, job.analyzer_id, context)
+        journal.start(job.job_id)
+        token = version_observer.set(lambda value: journal.version(job.job_id, value))
+        try:
+            report = await self.analyze(submission, job.analyzer_id, context)
+            journal.version(job.job_id, report.analyzer_version)
+            return report
+        except TransientAnalysisFailure:
+            journal.finish(job.job_id, "failed", "transient", datetime.now(timezone.utc))
+            raise
+        finally:
+            version_observer.reset(token)
+
+    async def _run(self, key: str, submission: Submission, context: AnalysisContext, retry: RetryPolicy) -> None:
         try:
             job = self.get(key)
             if job.status == "cancelled":
@@ -93,7 +111,7 @@ class JobExecutor:
             deadline = asyncio.timeout(self.timeout)
             try:
                 async with deadline:
-                    report = await self.retry.run(lambda: self.analyze(submission, job.analyzer_id, context))
+                    report = await retry.run(lambda: self._attempt(job, submission, context))
             except TimeoutError:
                 if not deadline.expired():
                     raise
@@ -105,7 +123,11 @@ class JobExecutor:
             raise
         except Exception as exc:
             try:
-                self._finish(key, "failed", f"{type(exc).__name__}: {exc}")
+                if isinstance(exc, TransientAnalysisFailure):
+                    message = "Исчерпаны попытки обращения к зависимости анализатора"
+                else:
+                    message = "Ошибка адаптера анализа"
+                self._finish(key, "failed", message)
             except Exception as storage_error:
                 self._storage_error = storage_error
         finally:

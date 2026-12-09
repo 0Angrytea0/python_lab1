@@ -5,6 +5,9 @@ from dataclasses import asdict
 from multiprocessing.connection import Connection, wait
 from pathlib import Path
 
+from school_lab.attempts import INTERRUPTED, version_observer
+from school_lab.hashing import stable_hash
+from school_lab.job_history import AnalysisJob
 from school_lab.application import Application
 from school_lab.assignments import load_assignments
 from school_lab.contracts import Analyzer
@@ -24,8 +27,8 @@ def _analyze(sender: Connection, analyzer: Analyzer, submission: Submission, con
             sender.send(("ok", report))
         except TransientAnalysisFailure:
             sender.send(("transient", "Зависимость анализатора временно недоступна"))
-        except Exception as exc:
-            sender.send(("permanent", f"{type(exc).__name__}: {exc}"))
+        except Exception:
+            sender.send(("permanent", "Ошибка адаптера анализа"))
 
 
 def _receive(receiver: Connection, sentinel: int) -> tuple[str, AnalysisReport | str]:
@@ -41,6 +44,9 @@ class ProcessAnalyzer:
 
     async def __call__(self, submission: Submission, name: str, context: AnalysisContext) -> AnalysisReport:
         analyzer = self.registry.create(name)
+        observe_version = version_observer.get()
+        if observe_version is not None:
+            observe_version(analyzer.analyzer_version)
         receiver, sender = self.processes.Pipe(duplex=False)
         process = self.processes.Process(target=_analyze, args=(sender, analyzer, submission, context))
         reader = None
@@ -68,9 +74,28 @@ class ProcessAnalyzer:
             process.close()
 
 
+def submit_batch_job(executor: JobExecutor, history: SQLiteHistory, batch_id: str, submission: Submission,
+                     name: str, context: AnalysisContext) -> AnalysisJob:
+    correlation = stable_hash([batch_id, submission.submission_id])
+    generation = 1
+    used = 0
+    while True:
+        key = f"batch/{correlation}/{generation}"
+        job = executor.submit(submission, name, context, key, attempts_used=used)
+        if job.status != "failed" or job.error != INTERRUPTED:
+            return job
+        used += history.attempts.count(job.job_id)
+        generation += 1
+        if used >= executor.retry.max_attempts and history.lookup(f"batch/{correlation}/{generation}") is None:
+            return job
+
+
 async def run_batch(app: Application, path: Path, assignment_path: Path, name: str,
                     concurrency_limit: int, queue_limit: int, timeout: float, history: SQLiteHistory | None = None,
-                    max_attempts: int = 3) -> dict:
+                    max_attempts: int = 3, resume_key: str | None = None) -> dict:
+    if resume_key is not None and (not resume_key.strip() or history is None):
+        raise ValueError("Для продолжения пакета нужны непустой ключ и база данных")
+    batch_id = resume_key or stable_hash([str(path.resolve()), name])
     assignments = load_assignments(assignment_path)
     jobs = []
     errors = []
@@ -93,7 +118,10 @@ async def run_batch(app: Application, path: Path, assignment_path: Path, name: s
                     if submission.assignment_id not in assignments:
                         raise SubmissionError("unknown_assignment", "assignment_id", "Описание задания отсутствует")
                     context = AnalysisContext(assignments[submission.assignment_id])
-                    job = executor.submit(submission, name, context)
+                    if history is None:
+                        job = executor.submit(submission, name, context)
+                    else:
+                        job = submit_batch_job(executor, history, batch_id, submission, name, context)
                     jobs.append(job.job_id)
                 except SubmissionError as exc:
                     errors.append({"line_no": record.line_no, **exc.to_dict()})

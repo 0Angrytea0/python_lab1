@@ -21,10 +21,12 @@ def add_history_arguments(commands, analyzer: ArgumentParser, batch: ArgumentPar
     report = commands.add_parser("report", help="Прочитать сохранённый отчёт")
     for command in (status, report):
         command.add_argument("job_id")
-    for command in (submit, status, report):
+    diagnostics = commands.add_parser("diagnostics", help="Показать попытки, ошибки и время обработки")
+    for command in (submit, status, report, diagnostics):
         command.add_argument("--db", type=Path, default=Path("school_lab.sqlite3"))
     for command in (analyzer, batch):
         command.add_argument("--db", type=Path, help="Файл базы данных")
+    batch.add_argument("--resume-key", help="Ключ пакета для продолжения обработки с сохранённой позиции")
     analyzer.add_argument("--submission-id", help="Идентификатор сохранённой сдачи")
     analyzer.add_argument("--key", help="Ключ запроса анализа")
     analyzer.add_argument("--max-attempts", type=int, help="Предел вызовов анализатора на задание (по умолчанию 3)")
@@ -42,6 +44,9 @@ async def persistent_command(args: Namespace) -> tuple[dict, int]:
         with store.runner_lock() as owner:
             if owner:
                 store.recover()
+            if args.command == "diagnostics":
+                with store.transaction():
+                    return store.attempts.diagnostics(), 0
             if args.command in {"status", "report"}:
                 try:
                     job = store.job(args.job_id)
@@ -79,7 +84,7 @@ async def persistent_command(args: Namespace) -> tuple[dict, int]:
                 raise SubmissionError("busy", "db", "В этой базе уже работает исполнитель")
             if args.command == "batch":
                 result = await run_batch(app, args.file, args.assignments, args.analyzer, args.concurrency_limit,
-                                         args.queue_limit, args.timeout, store, args.max_attempts)
+                                         args.queue_limit, args.timeout, store, args.max_attempts, args.resume_key)
                 return result, int(bool(result["errors"]) or any(j["status"] != "succeeded" for j in result["jobs"]))
             limit = args.max_attempts if args.max_attempts is not None else 3
             async with JobExecutor(ProcessAnalyzer(app.registry), 1, 0, args.timeout, store, max_attempts=limit) as executor:

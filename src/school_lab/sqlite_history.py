@@ -6,6 +6,7 @@ from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
+from school_lab.attempts import AttemptJournal, INTERRUPTED
 from school_lab.errors import SubmissionError
 from school_lab.job_history import AnalysisJob, check_key, check_update
 from school_lab.models import AnalysisReport, Evidence, Finding, Submission
@@ -25,6 +26,12 @@ CREATE TABLE IF NOT EXISTS jobs (
 CREATE INDEX IF NOT EXISTS job_attempts ON jobs(submission_hash, analyzer_id, config_hash);
 CREATE TABLE IF NOT EXISTS reports (
     job_id TEXT PRIMARY KEY REFERENCES jobs, payload TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS attempts (
+    job_id TEXT NOT NULL REFERENCES jobs, attempt_no INTEGER NOT NULL,
+    started_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL,
+    error_code TEXT, analyzer_version TEXT,
+    PRIMARY KEY (job_id, attempt_no)
 );
 """
 
@@ -47,6 +54,7 @@ class SQLiteHistory:
         self.path = path.resolve()
         self.db = sqlite3.connect(self.path, isolation_level=None)
         self.db.row_factory = sqlite3.Row
+        self.attempts = AttemptJournal(self.db)
         try:
             self.db.execute("PRAGMA foreign_keys=ON")
             self.db.executescript(SCHEMA)
@@ -87,9 +95,12 @@ class SQLiteHistory:
 
     def recover(self) -> int:
         with self.transaction():
+            end = datetime.now(timezone.utc).isoformat()
+            self.db.execute("UPDATE attempts SET status='interrupted',error_code='worker_exit',finished_at=? "
+                            "WHERE status='running' AND job_id IN (SELECT job_id FROM jobs WHERE status='running')", (end,))
             cursor = self.db.execute(
                 "UPDATE jobs SET status='failed',finished_at=?,error=? WHERE status IN ('pending','running')",
-                (datetime.now(timezone.utc).isoformat(), "Предыдущий исполнитель завершился до сохранения результата"))
+                (end, INTERRUPTED))
         return cursor.rowcount
 
     def get(self, submission_id: str) -> Submission | None:
@@ -137,7 +148,13 @@ class SQLiteHistory:
 
     def update(self, job: AnalysisJob, report: AnalysisReport | None = None) -> None:
         with self.transaction():
-            check_update(self.job(job.job_id), job, report)
+            previous = self.job(job.job_id)
+            if previous == job and report is not None and self.report(job.job_id) == report:
+                return
+            check_update(previous, job, report)
+            if job.finished_at is not None:
+                codes = {"failed": "permanent", "timed_out": "timeout", "cancelled": "cancelled"}
+                self.attempts.finish(job.job_id, job.status, codes.get(job.status), job.finished_at)
             self.db.execute("UPDATE jobs SET status=?,started_at=?,finished_at=?,error=? WHERE job_id=?",
                             (job.status, job.started_at.isoformat() if job.started_at else None,
                              job.finished_at.isoformat() if job.finished_at else None, job.error, job.job_id))

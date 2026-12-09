@@ -2,6 +2,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Literal, Protocol
 
+from school_lab.attempts import AttemptJournal
 from school_lab.errors import SubmissionError
 from school_lab.hashing import submission_hash
 from school_lab.models import AnalysisReport, Submission
@@ -30,6 +31,8 @@ class AnalysisJob:
 
 
 class JobHistory(Protocol):
+    attempts: AttemptJournal | None
+
     def lookup(self, key: str) -> AnalysisJob | None: ...
     def reserve(self, draft: AnalysisJob, submission: Submission, key: str | None) -> tuple[AnalysisJob, bool]: ...
     def update(self, job: AnalysisJob, report: AnalysisReport | None = None) -> None: ...
@@ -60,6 +63,8 @@ def check_update(previous: AnalysisJob, job: AnalysisJob, report: AnalysisReport
 
 
 class MemoryHistory(InMemorySubmissionRepository):
+    attempts = None
+
     def __init__(self) -> None:
         super().__init__()
         self._jobs: dict[str, AnalysisJob] = {}
@@ -94,7 +99,10 @@ class MemoryHistory(InMemorySubmissionRepository):
         return self._reports.get(job_id)
 
     def update(self, job: AnalysisJob, report: AnalysisReport | None = None) -> None:
-        check_update(self.job(job.job_id), job, report)
+        previous = self.job(job.job_id)
+        if previous == job and report is not None and self.report(job.job_id) == report:
+            return
+        check_update(previous, job, report)
         if report is not None:
             self._reports[job.job_id] = report
         self._jobs[job.job_id] = job
